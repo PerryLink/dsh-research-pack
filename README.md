@@ -67,6 +67,15 @@ A healthy profile reports `research_doctor: ok`, both services `on`, and the lat
 
 It is **read-only**. It never repairs, deletes, edits or creates a record. A malformed journal makes the status `error` because every count derived from it would be unreliable; a missing store is only `warn` (a fresh profile has no records yet).
 
+## Capability table
+
+| You ask | What it checks | What it does not judge |
+|---|---|---|
+| Will all the research plugins mount after one install? | Installs the twelve research plugins as one bundle layer and mounts `research_doctor`, which reports the two mounted services, `services.researchEvidence` / `services.researchReport` | It does not re-implement any member tool, and does not decide which plugins a given project should install |
+| Is the evidence store healthy? | Reads the REP root, all six journals (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`; each with `exists`, `bytes`, `lines`, `malformed`), the sealed `records/*.rep.json` count and the latest record, and returns `hints[]` | It does not repair, delete, edit or create any record: the doctor is read-only, and a malformed journal is reported, never rewritten |
+| What should I fix next? | `hints[]` names the next step: missing root, no record, unsealed record, malformed journal, missing service | It does not judge the research content or the quality of the evidence, and does not replace each member plugin's own verification |
+| Can I point the doctor at another store? | The `root` configuration key, plus a per-call `root` override; `maxScanBytes` caps the per-file scan | Files above the cap are counted but not parsed, and the doctor stays read-only: it will not create the missing root for you |
+
 ## Compatibility
 
 | | |

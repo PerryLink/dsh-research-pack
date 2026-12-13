@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-13
+
+### Changed
+
+- README: add a capability table (`## 能力表` / `## Capability table` / `## Tabla de capacidades` / `## Tabela de capacidades` / `## क्षमता तालिका`) in all five languages — one-install mounting of the twelve research plugins, the `research_doctor` store checks, the `hints[]` next steps and the `root` / `maxScanBytes` configuration, each with what the bundle does not do. The duplicated Hindi compatibility block left by the previous docs commit is also folded into the canonical section so all five READMEs carry the same section count. No code/API change.
+
 ## [0.1.14] - 2026-12-13
 
 ### Changed

@@ -65,6 +65,15 @@ Um perfil saudável relata `research_doctor: ok`, ambos os serviços em `on` e o
 
 É **somente leitura**. Nunca repara, apaga, edita ou cria um registro. Um journal com linhas malformadas torna o status `error`, porque toda contagem derivada dele seria não confiável; um armazenamento ausente é apenas `warn` (um perfil novo ainda não tem registros).
 
+## Tabela de capacidades
+
+| O que você pergunta | O que ele verifica | O que ele não julga |
+|---|---|---|
+| Todos os plugins de pesquisa são montados com uma única instalação? | Instala os doze plugins de pesquisa como uma camada bundle e monta `research_doctor`, que informa os dois serviços montados, `services.researchEvidence` / `services.researchReport` | Não reimplementa nenhuma ferramenta dos membros e não decide quais plugins um projeto deveria instalar |
+| O armazenamento de evidências está saudável? | Lê a raiz REP, os seis journals (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`; cada um com `exists`, `bytes`, `lines`, `malformed`), o número de `records/*.rep.json` selados e o registro mais recente, e devolve `hints[]` | Não repara, apaga, edita nem cria nenhum registro: o doctor é somente leitura, e um journal corrompido é relatado, nunca reescrito |
+| O que devo corrigir em seguida? | `hints[]` indica o próximo passo: raiz ausente, nenhum registro, registro não selado, journal corrompido, serviço não montado | Não julga o conteúdo da pesquisa nem a qualidade da evidência, e não substitui a verificação própria de cada plugin membro |
+| Posso apontar o doctor para outro armazenamento? | A chave de configuração `root`, mais uma substituição `root` por chamada; `maxScanBytes` define o limite de varredura por arquivo | Arquivos acima do limite são contados mas não analisados, e o doctor continua somente leitura: não criará a raiz ausente |
+
 ## Compatibilidade
 
 | | |

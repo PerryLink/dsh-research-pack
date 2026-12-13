@@ -67,6 +67,15 @@ Run research_doctor.
 
 它是**只读**的：不修复、不删除、不改写、不创建记录。journal 有坏行时状态是 `error`，因为由它推导出的每个计数都不可信；根不存在只是 `warn`（新 profile 本来就没有记录）。
 
+## 能力表
+
+| 你会问 | 它检查什么 | 它不判断什么 |
+|---|---|---|
+| 装一次就能把科研插件都挂上吗？ | 把十二个科研插件作为一个 bundle 层一次装齐，并挂载 `research_doctor`：报告 `services.researchEvidence` / `services.researchReport` 这两个服务是否已挂载 | 不重新实现成员插件的任何工具，也不替你决定某个项目该装哪些插件 |
+| 证据库健康吗？ | 读取 REP 根、全部六个 journal（`snapshots`、`evidence`、`evidence-checks`、`claims`、`verdicts`、`audits`；各自记是否存在、字节数、行数、坏行数）、已封存 `records/*.rep.json` 的数量与最新一条，并给出 `hints[]` | 不修复、不删除、不编辑、不新建任何记录：doctor 是只读的，坏掉的 journal 只报告、绝不重写 |
+| 下一步该修什么？ | `hints[]` 指出下一步：缺根目录、没有记录、记录未封存、journal 损坏、服务未挂载 | 不判断研究内容与证据本身的质量，也不替代成员插件各自的核验 |
+| 能把 doctor 指向别的证据库吗？ | `root` 配置键，以及单次调用的 `root` 覆盖；`maxScanBytes` 限制单文件扫描大小 | 超出上限的文件只计数、不解析；doctor 仍是只读的，不会替你创建缺失的根目录 |
+
 ## 兼容性
 
 | | |

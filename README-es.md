@@ -65,6 +65,15 @@ Un perfil sano informa `research_doctor: ok`, ambos servicios en `on` y el últi
 
 Es de **solo lectura**. Nunca repara, borra, edita ni crea un registro. Un journal con líneas malformadas hace que el estado sea `error`, porque cada recuento derivado de él sería poco fiable; un almacén ausente es solo `warn` (un perfil nuevo todavía no tiene registros).
 
+## Tabla de capacidades
+
+| Lo que preguntas | Qué comprueba | Qué no juzga |
+|---|---|---|
+| ¿Se montan todos los plugins de investigación con una sola instalación? | Instala los doce plugins de investigación como una capa bundle y monta `research_doctor`, que informa los dos servicios montados, `services.researchEvidence` / `services.researchReport` | No reimplementa ninguna herramienta de los miembros ni decide qué plugins debería instalar un proyecto |
+| ¿Está sano el almacén de evidencias? | Lee la raíz REP, los seis journals (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`; cada uno con `exists`, `bytes`, `lines`, `malformed`), el número de `records/*.rep.json` sellados y el registro más reciente, y devuelve `hints[]` | No repara, borra, edita ni crea ningún registro: el doctor es de solo lectura y un journal dañado se informa, nunca se reescribe |
+| ¿Qué debo corregir después? | `hints[]` indica el siguiente paso: falta la raíz, no hay registro, registro sin sellar, journal dañado, servicio no montado | No juzga el contenido de la investigación ni la calidad de la evidencia, ni sustituye la verificación propia de cada plugin miembro |
+| ¿Puedo apuntar el doctor a otro almacén? | La clave de configuración `root`, más una anulación `root` por llamada; `maxScanBytes` fija el límite de escaneo por archivo | Los archivos por encima del límite se cuentan pero no se analizan, y el doctor sigue siendo de solo lectura: no creará la raíz que falta |
+
 ## Compatibilidad
 
 | | |
