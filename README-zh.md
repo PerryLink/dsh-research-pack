@@ -53,6 +53,8 @@ Run research_doctor.
 
 ![dsh-research-suite 测试套件：本检出里 vitest 的真实运行——包契约、挂载、research_doctor 与 REP 检查共 9 项测试——以及报告 12 个依赖行的 verify:package 门禁](docs/assets/dsh-research-suite-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实运行的 `pnpm exec vitest run` 输出（3 个测试文件、9 个测试），随后是 `pnpm run verify:package`。这个 bundle 没有自己的 CLI，因此 doctor 契约与包门禁就是那次运行；通过标记与耗时已省略。*
 
 | 检查 | 含义 |

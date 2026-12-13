@@ -53,6 +53,8 @@ A healthy profile reports `research_doctor: ok`, both services `on`, and the lat
 
 ![dsh-research-suite test suite: the real vitest run in this checkout — 9 tests across the package contract, the mount, research_doctor and REP inspection — followed by the verify:package gate reporting 12 dependency rows](docs/assets/dsh-research-suite-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the real `pnpm exec vitest run` output on 2026-11-21 (3 test files, 9 tests), then `pnpm run verify:package`. The bundle has no CLI of its own, so the doctor contract and the package gate are the run; pass markers and timings are omitted.*
 
 | Check | Meaning |

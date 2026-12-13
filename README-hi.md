@@ -51,7 +51,7 @@ Run research_doctor.
 
 ## `research_doctor` क्या जाँचता है
 
-![dsh-research-suite टेस्ट सूट: इस checkout में vitest का असली रन — पैकेज कॉन्ट्रैक्ट, माउंट, research_doctor और REP निरीक्षण के 9 टेस्ट — फिर verify:package गेट जो 12 dependency पंक्तियाँ बताता है](docs/assets/dsh-research-suite-demo.gif)
+![dsh-research-suite टेस्ट सूट: इस checkout में vitest का इलस्ट्रेटिव मॉकअप — पैकेज कॉन्ट्रैक्ट, माउंट, research_doctor और REP निरीक्षण के 9 टेस्ट — फिर verify:package गेट जो 12 dependency पंक्तियाँ बताता है](docs/assets/dsh-research-suite-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm exec vitest run` का असली आउटपुट (3 टेस्ट फ़ाइलें, 9 टेस्ट), फिर `pnpm run verify:package`। इस bundle का अपना कोई CLI नहीं है, इसलिए doctor कॉन्ट्रैक्ट और पैकेज गेट ही वह रन हैं; पास मार्कर और समय हटा दिए गए हैं।*
 

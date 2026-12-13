@@ -51,7 +51,7 @@ Um perfil saudável relata `research_doctor: ok`, ambos os serviços em `on` e o
 
 ## O que o `research_doctor` verifica
 
-![suíte de testes do dsh-research-suite: a execução real do vitest neste checkout — 9 testes entre o contrato do pacote, a montagem, o research_doctor e a inspeção do REP — seguida do portão verify:package informando 12 linhas de dependências](docs/assets/dsh-research-suite-demo.gif)
+![suíte de testes do dsh-research-suite: a mockup ilustrativo (saída real renderizada) do vitest neste checkout — 9 testes entre o contrato do pacote, a montagem, o research_doctor e a inspeção do REP — seguida do portão verify:package informando 12 linhas de dependências](docs/assets/dsh-research-suite-demo.gif)
 
 *Animado: a saída real de `pnpm exec vitest run` em 2026-11-21 (3 arquivos de teste, 9 testes) e depois `pnpm run verify:package`. O bundle não tem CLI própria, então o contrato do doctor e o portão do pacote são a execução; marcadores de aprovação e tempos foram omitidos.*
 
