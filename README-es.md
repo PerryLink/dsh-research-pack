@@ -55,6 +55,12 @@ Un perfil sano informa `research_doctor: ok`, ambos servicios en `on` y el últi
 
 *Animado: la salida real de `pnpm exec vitest run` el 2026-11-21 (3 archivos de prueba, 9 pruebas), y después `pnpm run verify:package`. El bundle no tiene CLI propia, así que el contrato del doctor y la puerta del paquete son la ejecución; los marcadores de aprobado y los tiempos se omiten.*
 
+**Captura real de la interfaz web de DSH** (capturada el 2026-12-13 con `dsh web` tras instalar este paquete en un `DSH_HOME` aislado mediante `dsh plugin --profile web add`: la página de detalle del plugin en Plugins → Installed, con el nombre, la versión y el estado de los componentes `13 total · 13 running`):
+
+![captura real de la interfaz web de DSH para dsh-research-suite: la página de detalle del plugin en Plugins → Installed, con el nombre Research Suite, la versión v0.1.16 y el estado de los componentes 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+
+*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
+
 | Comprobación | Significado |
 |---|---|
 | `services.researchEvidence` | `ctx.researchEvidence` está montado (core activo) |

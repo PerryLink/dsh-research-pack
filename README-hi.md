@@ -55,6 +55,12 @@ Run research_doctor.
 
 *एनिमेटेड: 2026-11-21 को `pnpm exec vitest run` का असली आउटपुट (3 टेस्ट फ़ाइलें, 9 टेस्ट), फिर `pnpm run verify:package`। इस bundle का अपना कोई CLI नहीं है, इसलिए doctor कॉन्ट्रैक्ट और पैकेज गेट ही वह रन हैं; पास मार्कर और समय हटा दिए गए हैं।*
 
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13 को अलग `DSH_HOME` में `dsh plugin --profile web add` से इस पैकेज को इंस्टॉल करके `dsh web` से कैप्चर किया गया: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम, संस्करण और कंपोनेंट स्थिति `13 total · 13 running` दिखती है):
+
+![dsh-research-suite का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Suite, संस्करण v0.1.16 और कंपोनेंट स्थिति 13 total · 13 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+
+*यह छवि DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर की पुरानी छवियाँ इलस्ट्रेटिव मॉकअप ही हैं।*
+
 | जाँच | अर्थ |
 |---|---|
 | `services.researchEvidence` | `ctx.researchEvidence` माउंट है (core सक्रिय) |

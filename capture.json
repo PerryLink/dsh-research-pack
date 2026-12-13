@@ -1,0 +1,49 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-research-suite",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T22:56:24+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add --registry=https://registry.npmjs.org file:/mnt/d/Projects/dsh/plugins/dsh-research-suite",
+    "flavor": "file: local path (pnpm pack + registry deps)",
+    "profile": "web",
+    "isolation": "fresh mktemp DSH_HOME per run; the root ~/.dsh is never written; token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> dsh web --no-open --port <port>"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:<port>/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"@perrylink/dsh-research-suite\"]",
+      "detail page: .yiI2Ha_pageBody (scrolled 62px) ; .yiI2Ha_sectionHead .yiI2Ha_sectionCount"
+    ],
+    "screenshot": "docs/assets/dsh-research-suite-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "9274b3e2f2f40fb2d25a12a06768ef1279ad2a12257b74bad0b7612adb5c5a29"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_url": "plugin @perrylink/dsh-research-suite detail",
+    "display_name": "Research Suite",
+    "version_badge": "v0.1.16",
+    "components": "13 total · 13 running",
+    "current_version_text": "Current version | 0.1.16",
+    "components_total": 13,
+    "components_running": 13,
+    "png": "1440x900",
+    "png_bytes": 102161,
+    "page_errors": []
+  },
+  "screenshots": [
+    "docs/assets/dsh-research-suite-plugins-card-2026-12-13.png"
+  ]
+}

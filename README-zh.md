@@ -57,6 +57,12 @@ Run research_doctor.
 
 *动图是 2026-11-21 真实运行的 `pnpm exec vitest run` 输出（3 个测试文件、9 个测试），随后是 `pnpm run verify:package`。这个 bundle 没有自己的 CLI，因此 doctor 契约与包门禁就是那次运行；通过标记与耗时已省略。*
 
+**真实 DSH Web UI 截图**（2026-12-13 在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包后由 `dsh web` 捕获：Plugins → Installed 插件详情页，显示名称、版本与组件状态 `13 total · 13 running`）：
+
+![dsh-research-suite 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Suite、版本 v0.1.16 与组件状态 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
+
 | 检查 | 含义 |
 |---|---|
 | `services.researchEvidence` | `ctx.researchEvidence` 已挂载（core 生效） |
