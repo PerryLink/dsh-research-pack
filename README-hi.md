@@ -9,7 +9,7 @@
 
 **अनुसंधान परिवार के लिए एक ही कमांड — साथ में एक doctor जो बताता है कि एविडेंस स्टोर स्वस्थ है या नहीं।**
 
-*बारह एविडेंस, सत्यापन, व्यवस्थित समीक्षा और रिपोर्ट प्लगइन को एक ही bundle परत के रूप में इंस्टॉल करता है — पैकेज `dsh-research-suite-plugin` है — और `research_doctor` माउंट करता है: REP रूट, माउंट की गई सेवाओं, हर journal और नवीनतम सीलबद्ध रिकॉर्ड की केवल-पढ़ने वाली जाँच।*
+*बारह एविडेंस, सत्यापन, व्यवस्थित समीक्षा और रिपोर्ट प्लगइन को एक ही bundle परत के रूप में इंस्टॉल करता है — पैकेज `@perrylink/dsh-research-suite` है — और `research_doctor` माउंट करता है: REP रूट, माउंट की गई सेवाओं, हर journal और नवीनतम सीलबद्ध रिकॉर्ड की केवल-पढ़ने वाली जाँच।*
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md)
 
@@ -37,9 +37,11 @@
 ## इंस्टॉल
 
 ```sh
-dsh plugin --profile <name> add dsh-research-suite-plugin
+dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
+
+**npm पहचान।** नाम बदलने से पहले का पैकेज `dsh-research-suite-plugin` npm पर अब भी `0.1.8` latest है; वर्तमान पैकेज `@perrylink/dsh-research-suite` npm पर केवल `0.1.0` तक प्रकाशित है। इस रिपॉज़िटरी की `0.1.16` बिल्ड GitHub Release `v0.1.16` के रूप में जारी होती है — उसे पाने के लिए GitHub (`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`) या स्थानीय checkout से इंस्टॉल करें।
 
 फिर agent से कहें:
 

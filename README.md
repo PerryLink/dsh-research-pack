@@ -9,7 +9,7 @@
 
 **One command for the research family — plus a doctor that tells you whether the evidence store is healthy.**
 
-*Installs the twelve evidence, verification, systematic-review and report plugins as one bundle layer — the package is `dsh-research-suite-plugin` — and mounts `research_doctor`: a read-only check of the REP root, the mounted services, every journal and the latest sealed record.*
+*Installs the twelve evidence, verification, systematic-review and report plugins as one bundle layer — the package is `@perrylink/dsh-research-suite` — and mounts `research_doctor`: a read-only check of the REP root, the mounted services, every journal and the latest sealed record.*
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -37,9 +37,11 @@ This package is the **bundle** for that set. One dependency tree, one `cordis.pa
 ## Install
 
 ```sh
-dsh plugin --profile <name> add dsh-research-suite-plugin
+dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
+
+**npm identity.** The pre-rename package `dsh-research-suite-plugin` still has `0.1.8` as its latest npm release; the current package `@perrylink/dsh-research-suite` is published on npm only up to `0.1.0`. The `0.1.16` build in this repository ships as the GitHub Release `v0.1.16` — install from GitHub (`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`) or from a local checkout to get it.
 
 Then ask the agent:
 

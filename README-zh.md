@@ -9,7 +9,7 @@
 
 **一条命令装好科研插件族 —— 再加一个体检工具，告诉你证据库是否健康。**
 
-*把十二个证据、核验、系统综述与报告插件作为一个 bundle 层安装（本包即 `dsh-research-suite-plugin`），并挂载 `research_doctor`：只读检查 REP 根、已挂载的服务、每个 journal，以及最新一条密封记录。*
+*把十二个证据、核验、系统综述与报告插件作为一个 bundle 层安装（本包即 `@perrylink/dsh-research-suite`），并挂载 `research_doctor`：只读检查 REP 根、已挂载的服务、每个 journal，以及最新一条密封记录。*
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -37,9 +37,11 @@
 ## 安装
 
 ```sh
-dsh plugin --profile <name> add dsh-research-suite-plugin
+dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
+
+**npm 身份。** 更名前的 `dsh-research-suite-plugin` 在 npm 上 latest 仍为 `0.1.8`；当前包名 `@perrylink/dsh-research-suite` 在 npm 上只发布到 `0.1.0`。本仓的 `0.1.16` 以 GitHub Release `v0.1.16` 发布——要装这个版本请走 GitHub（`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`）或本地路径。
 
 然后对 agent 说：
 

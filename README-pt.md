@@ -9,7 +9,7 @@
 
 **Um único comando para a família de pesquisa — mais um doctor que diz se o armazenamento de evidências está saudável.**
 
-*Instala os doze plugins de evidências, verificação, revisão sistemática e relatórios como uma única camada bundle — o pacote é `dsh-research-suite-plugin` — e monta o `research_doctor`: uma verificação somente leitura da raiz REP, dos serviços montados, de cada journal e do último registro selado.*
+*Instala os doze plugins de evidências, verificação, revisão sistemática e relatórios como uma única camada bundle — o pacote é `@perrylink/dsh-research-suite` — e monta o `research_doctor`: uma verificação somente leitura da raiz REP, dos serviços montados, de cada journal e do último registro selado.*
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [हिन्दी](README-hi.md)
 
@@ -37,9 +37,11 @@ Este pacote é o **bundle** desse conjunto. Uma única árvore de dependências,
 ## Instalação
 
 ```sh
-dsh plugin --profile <name> add dsh-research-suite-plugin
+dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
+
+**Identidade npm.** O pacote anterior à renomeação, `dsh-research-suite-plugin`, ainda tem `0.1.8` como último release no npm; o pacote atual `@perrylink/dsh-research-suite` está publicado no npm apenas até `0.1.0`. A build `0.1.16` deste repositório sai como GitHub Release `v0.1.16` — para obtê-la, instale pelo GitHub (`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`) ou a partir de um checkout local.
 
 Depois peça ao agente:
 
