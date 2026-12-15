@@ -14,7 +14,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**Identidade npm.** O pacote anterior à renomeação, `dsh-research-suite-plugin`, ainda tem `0.1.8` como último release no npm; o pacote atual `@perrylink/dsh-research-suite` está publicado no npm apenas até `0.1.0`. A build `0.1.16` deste repositório sai como GitHub Release `v0.1.16` — para obtê-la, instale pelo GitHub (`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`) ou a partir de um checkout local.
+**Identidade npm.** O pacote anterior à renomeação, `dsh-research-suite-plugin`, ainda tem `0.1.8` como último release no npm; as versões atuais de `@perrylink/dsh-research-suite` são publicadas no npm (a build histórica `0.1.16` continua disponível como GitHub Release `v0.1.16`).
 
 Depois peça ao agente:
 
@@ -86,9 +86,9 @@ Um perfil saudável relata `research_doctor: ok`, ambos os serviços em `on` e o
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado nesta máquina 2026-12-12) — peer line `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado em 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; as faixas de peers DSH estão em `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), somente ESM |
-| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Dependências de execução | os doze plugins de pesquisa (fixados) |
 | Armazenamento | `.research-rep` (o mesmo padrão do `dsh-research-core`) |
 

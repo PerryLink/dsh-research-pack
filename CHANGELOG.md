@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-15
+
 ### Fixed
 
-- Docs: fix the package identity in all five READMEs (`dsh-research-suite-plugin` → `@perrylink/dsh-research-suite`), update the install command, and record the npm identity status (old name latest `0.1.8`, new name latest `0.1.0`, `0.1.16` only on GitHub Releases). No code/API change.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+- Docs: package identity and install notes in all five READMEs now reflect the current npm publication of `@perrylink/dsh-research-suite`; the historical `0.1.16` GitHub Release is kept. No code/API change.
 
 ## [0.1.16] - 2026-12-13
 

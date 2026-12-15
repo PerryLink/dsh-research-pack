@@ -14,7 +14,7 @@
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**npm 身份。** 更名前的 `dsh-research-suite-plugin` 在 npm 上 latest 仍为 `0.1.8`；当前包名 `@perrylink/dsh-research-suite` 在 npm 上只发布到 `0.1.0`。本仓的 `0.1.16` 以 GitHub Release `v0.1.16` 发布——要装这个版本请走 GitHub（`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`）或本地路径。
+**npm 身份。** 更名前的 `dsh-research-suite-plugin` 在 npm 上 latest 仍为 `0.1.8`；当前包名 `@perrylink/dsh-research-suite` 的当前版本已通过 npm 发布（历史 `0.1.16` 以 GitHub Release `v0.1.16` 保留）。
 
 然后对 agent 说：
 
@@ -88,9 +88,9 @@ Run research_doctor.
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1`（本机实测 2026-12-12）—— peer 区间 `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | 运行时依赖 | 十二个科研插件（固定版本） |
 | 存储 | `.research-rep`（与 `dsh-research-core` 默认一致） |
 

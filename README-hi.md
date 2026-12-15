@@ -14,7 +14,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add @perrylink/dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**npm पहचान।** नाम बदलने से पहले का पैकेज `dsh-research-suite-plugin` npm पर अब भी `0.1.8` latest है; वर्तमान पैकेज `@perrylink/dsh-research-suite` npm पर केवल `0.1.0` तक प्रकाशित है। इस रिपॉज़िटरी की `0.1.16` बिल्ड GitHub Release `v0.1.16` के रूप में जारी होती है — उसे पाने के लिए GitHub (`dsh plugin --profile <name> add github:PerryLink/dsh-research-suite`) या स्थानीय checkout से इंस्टॉल करें।
+**npm पहचान।** नाम बदलने से पहले का पैकेज `dsh-research-suite-plugin` npm पर अब भी `0.1.8` latest है; `@perrylink/dsh-research-suite` के वर्तमान संस्करण npm पर प्रकाशित होते हैं (ऐतिहासिक `0.1.16` बिल्ड GitHub Release `v0.1.16` के रूप में उपलब्ध है)।
 
 फिर agent से कहें:
 
@@ -86,9 +86,9 @@ Run research_doctor.
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (इस मशीन पर सत्यापित 2026-12-12) — peer line `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | रनटाइम निर्भरताएँ | बारह अनुसंधान प्लगइन (पिन किए गए) |
 | स्टोर | `.research-rep` (`dsh-research-core` के समान डिफ़ॉल्ट) |
 

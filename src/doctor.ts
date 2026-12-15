@@ -101,9 +101,9 @@ function stringField(value: unknown): string | undefined {
   return typeof value === 'string' && value !== '' ? value : undefined
 }
 
-async function readRecord(file: string, maxBytes: number): Promise<{ report?: RecordReport; malformed: boolean }> {
+async function readRecord(file: string, maxBytes: number): Promise<{ report?: RecordReport; malformed: boolean; skipped?: boolean }> {
   const info = await stat(file)
-  if (info.size > maxBytes) return { malformed: false }
+  if (info.size > maxBytes) return { malformed: false, skipped: true }
   const text = await readFile(file, 'utf8')
   try {
     const raw = JSON.parse(text) as Record<string, unknown>
@@ -167,12 +167,14 @@ export async function inspectRep(options: { root: string; maxScanBytes: number }
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
   let recordMalformed = 0
+  let recordSkipped = 0
   const records: RecordReport[] = []
   const mtimes = new Map<string, number>()
   for (const file of recordFiles) {
     const full = path.join(root, 'records', file)
     const result = await readRecord(full, maxScanBytes)
     if (result.malformed) recordMalformed += 1
+    if (result.skipped === true) recordSkipped += 1
     if (result.report !== undefined) {
       records.push(result.report)
       mtimes.set(result.report.file, (await stat(full)).mtimeMs)
@@ -185,6 +187,9 @@ export async function inspectRep(options: { root: string; maxScanBytes: number }
   const hints: string[] = []
   if (malformed > 0) {
     hints.push(`${malformed} malformed record line(s)/file(s): counts below are not trustworthy until those are fixed by hand.`)
+  }
+  if (recordSkipped > 0) {
+    hints.push(`${recordSkipped} record file(s) exceeded the ${maxScanBytes}-byte scan cap and were not inspected; counts and "latest" may be incomplete.`)
   }
   if (records.length === 0) {
     hints.push('No sealed record yet: use research_report with at least one evidence item, then run research_doctor again.')

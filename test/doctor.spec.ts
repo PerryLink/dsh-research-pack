@@ -71,4 +71,12 @@ describe('inspectRep', () => {
     expect(report.records.latest?.sealed).toBe(true)
     expect(report.hints).toEqual([])
   })
+
+  it('reports records skipped because they exceed the scan cap', async () => {
+    await mkdir(path.join(root, 'records'), { recursive: true })
+    await writeFile(path.join(root, 'records', 'big.rep.json'), 'x'.repeat(200), 'utf8')
+    const report = await inspectRep({ root, maxScanBytes: 50 })
+    expect(report.records.count).toBe(0)
+    expect(report.hints.join(' ')).toContain('exceeded the 50-byte scan cap')
+  })
 })
