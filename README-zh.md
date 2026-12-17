@@ -14,7 +14,7 @@
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -88,11 +88,15 @@ Run research_doctor.
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
-| Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
+| DeepSeek Harness | `dsh-v0.3.0-rc.3`（最近核验 2026-12-17）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
+| Node | `^24.22.3 \|\| >=26.13.1`（实测 `24.22.3`），仅 ESM |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | 运行时依赖 | 十二个科研插件（固定版本） |
 | 存储 | `.research-rep`（与 `dsh-research-core` 默认一致） |
+
+### Agent 预设与 Chat
+
+DSH 0.3.0-rc.3 通过 `tool-registry-native` 把内置 Chat 预设的工具限制为 `web_search` 和 `web_fetch`，因此本 bundle 宿主行注册的工具（包括 `research_doctor` 以及成员插件的工具）不会在 Chat 会话中出现；调用被排除的工具名会返回 `UNKNOWN_TOOL`。Standard 会话可以使用这些宿主层工具，所以本套件在 Standard 下不需要自己的预设。需要限定研究人设时，家族现有的可选预设是 `dsh-industry-research` 的 `presets/industry-research.patch.yml`，可用 `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml` 启用。本 bundle 不提供统一的 research 预设：DSH 预设是自包含的插件列表，没有继承或 include 机制，合并预设就必须复制 Standard 列表。
 
 ## 配置
 

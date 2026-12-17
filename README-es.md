@@ -14,7 +14,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -86,11 +86,15 @@ Es de **solo lectura**. Nunca repara, borra, edita ni crea un registro. Un journ
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
-| Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
+| DeepSeek Harness | `dsh-v0.3.0-rc.3` (verificado 2026-12-17); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
+| Node | `^24.22.3 \|\| >=26.13.1` (probado en `24.22.3`), solo ESM |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Dependencias de ejecución | los doce plugins de investigación (fijados) |
 | Almacén | `.research-rep` (el mismo valor por defecto que `dsh-research-core`) |
+
+### Presets de agente y Chat
+
+DSH 0.3.0-rc.3 limita el preset integrado Chat a `web_search` y `web_fetch` mediante `tool-registry-native`, así que las herramientas que registran las filas de host de este bundle —incluida `research_doctor` y las de los plugins miembros— no se ofrecen en sesiones Chat; llamar a un nombre excluido devuelve `UNKNOWN_TOOL`. Las sesiones Standard sí ven esas herramientas de host, por lo que el suite no necesita un preset propio para Standard. Para una persona de investigación acotada, el preset opcional existente de la familia es `presets/industry-research.patch.yml` de `dsh-industry-research`; aplícalo con `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. Este bundle no incluye un preset de investigación unificado: los presets de DSH son listas de plugins autocontenidas sin herencia ni inclusión, así que un preset combinado duplicaría la lista de Standard.
 
 ## Configuración
 

@@ -14,7 +14,7 @@
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English · [简体中文](README-zh.md)
@@ -88,11 +88,15 @@ It is **read-only**. It never repairs, deletes, edits or creates a record. A mal
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verified 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
-| Node | `^22.19.0 \|\| >=24.9.0` (tested on `24.22.1`), ESM only |
+| DeepSeek Harness | `dsh-v0.3.0-rc.3` (verified 2026-12-17); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
+| Node | `^24.22.3 \|\| >=26.13.1` (tested on `24.22.3`), ESM only |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Runtime dependencies | the twelve research plugins (pinned) |
 | Store | `.research-rep` (same default as `dsh-research-core`) |
+
+### Agent presets and Chat
+
+DSH 0.3.0-rc.3 limits the built-in Chat preset to `web_search` and `web_fetch` through `tool-registry-native`, so tools registered by this bundle's host rows — including `research_doctor` and the member plugins' tools — are not offered in Chat sessions; calls to excluded names return `UNKNOWN_TOOL`. Standard sessions see those host-level tools, so the suite needs no preset of its own for Standard. For a scoped research persona, the family's existing opt-in preset is `dsh-industry-research`'s `presets/industry-research.patch.yml`; apply it with `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. This bundle does not ship a unified research preset: DSH presets are self-contained plugin lists with no inheritance or include mechanism, so a combined preset would duplicate the Standard list.
 
 ## Configuration
 

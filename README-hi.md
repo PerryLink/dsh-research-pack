@@ -14,7 +14,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)]()
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 </div>
@@ -86,11 +86,15 @@ Run research_doctor.
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
-| Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
+| DeepSeek Harness | `dsh-v0.3.0-rc.3` (2026-12-17 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
+| Node | `^24.22.3 \|\| >=26.13.1` (`24.22.3` पर परीक्षित), केवल ESM |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | रनटाइम निर्भरताएँ | बारह अनुसंधान प्लगइन (पिन किए गए) |
 | स्टोर | `.research-rep` (`dsh-research-core` के समान डिफ़ॉल्ट) |
+
+### एजेंट प्रीसेट और Chat
+
+DSH 0.3.0-rc.3 `tool-registry-native` के माध्यम से अंतर्निहित Chat प्रीसेट के टूल को `web_search` और `web_fetch` तक सीमित करता है, इसलिए इस bundle की host पंक्तियों द्वारा पंजीकृत टूल — `research_doctor` सहित और सदस्य प्लगइनों के टूल — Chat सत्रों में उपलब्ध नहीं होते; बाहर किए गए नामों की कॉल `UNKNOWN_TOOL` लौटाती है। Standard सत्रों में ये host-स्तरीय टूल दिखते हैं, इसलिए suite को Standard के लिए अपना कोई प्रीसेट नहीं चाहिए। सीमित शोध persona के लिए, family का मौजूदा वैकल्पिक प्रीसेट `dsh-industry-research` का `presets/industry-research.patch.yml` है; इसे `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml` से लागू करें। यह bundle एकीकृत research प्रीसेट नहीं देता: DSH प्रीसेट स्व-निहित प्लगइन सूचियाँ हैं जिनमें वंशानुक्रम या include तंत्र नहीं है, इसलिए संयुक्त प्रीसेट Standard सूची की नकल बन जाएगा।
 
 ## कॉन्फ़िगरेशन
 

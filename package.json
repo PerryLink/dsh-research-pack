@@ -53,7 +53,7 @@
     "reproducibility"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
   },
   "packageManager": "pnpm@12.16.1",
@@ -77,8 +77,8 @@
     "dsh-statcheck": "^0.1.4"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
     "@deepseek-ai/schemastery": "3.20.0",
     "@types/node": "^24.13.3",
     "typescript": "^5.9.0",
