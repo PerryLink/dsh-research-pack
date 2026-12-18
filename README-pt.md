@@ -86,7 +86,7 @@ Um perfil saudável relata `research_doctor: ok`, ambos os serviços em `on` e o
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.3` (verificado em 2026-12-17); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; as faixas de peers DSH estão em `package.json`. |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verificado em 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; as faixas de peers DSH estão em `package.json`. |
 | Node | `^24.22.3 \|\| >=26.13.1` (testado em `24.22.3`), somente ESM |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Dependências de execução | os doze plugins de pesquisa (fixados) |
@@ -94,7 +94,7 @@ Um perfil saudável relata `research_doctor: ok`, ambos os serviços em `on` e o
 
 ### Presets de agente e Chat
 
-DSH 0.3.0-rc.3 limita o preset integrado Chat a `web_search` e `web_fetch` através de `tool-registry-native`, então as ferramentas registradas pelas linhas de host deste bundle — incluindo `research_doctor` e as dos plugins membros — não são oferecidas em sessões Chat; chamadas a nomes excluídos retornam `UNKNOWN_TOOL`. Sessões Standard veem essas ferramentas de host, então o suite não precisa de um preset próprio para Standard. Para uma persona de pesquisa restrita, o preset opcional existente da família é `presets/industry-research.patch.yml` de `dsh-industry-research`; aplique-o com `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. Este bundle não fornece um preset de pesquisa unificado: os presets do DSH são listas de plugins autocontidas sem herança nem inclusão, então um preset combinado duplicaria a lista do Standard.
+DSH 0.3.0-rc.4 limita o preset integrado Chat a `web_search` e `web_fetch` através de `tool-registry-native`, então as ferramentas registradas pelas linhas de host deste bundle — incluindo `research_doctor` e as dos plugins membros — não são oferecidas em sessões Chat; chamadas a nomes excluídos retornam `UNKNOWN_TOOL`. Sessões Standard veem essas ferramentas de host, então o suite não precisa de um preset próprio para Standard. Para uma persona de pesquisa restrita, o preset opcional existente da família é `presets/industry-research.patch.yml` de `dsh-industry-research`; aplique-o com `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. Este bundle não fornece um preset de pesquisa unificado: os presets do DSH são listas de plugins autocontidas sem herança nem inclusão, então um preset combinado duplicaria a lista do Standard.
 
 ## Configuração
 

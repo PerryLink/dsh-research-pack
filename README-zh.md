@@ -88,7 +88,7 @@ Run research_doctor.
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.3`（最近核验 2026-12-17）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4`（最近核验 2026-12-18）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^24.22.3 \|\| >=26.13.1`（实测 `24.22.3`），仅 ESM |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | 运行时依赖 | 十二个科研插件（固定版本） |
@@ -96,7 +96,7 @@ Run research_doctor.
 
 ### Agent 预设与 Chat
 
-DSH 0.3.0-rc.3 通过 `tool-registry-native` 把内置 Chat 预设的工具限制为 `web_search` 和 `web_fetch`，因此本 bundle 宿主行注册的工具（包括 `research_doctor` 以及成员插件的工具）不会在 Chat 会话中出现；调用被排除的工具名会返回 `UNKNOWN_TOOL`。Standard 会话可以使用这些宿主层工具，所以本套件在 Standard 下不需要自己的预设。需要限定研究人设时，家族现有的可选预设是 `dsh-industry-research` 的 `presets/industry-research.patch.yml`，可用 `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml` 启用。本 bundle 不提供统一的 research 预设：DSH 预设是自包含的插件列表，没有继承或 include 机制，合并预设就必须复制 Standard 列表。
+DSH 0.3.0-rc.4 通过 `tool-registry-native` 把内置 Chat 预设的工具限制为 `web_search` 和 `web_fetch`，因此本 bundle 宿主行注册的工具（包括 `research_doctor` 以及成员插件的工具）不会在 Chat 会话中出现；调用被排除的工具名会返回 `UNKNOWN_TOOL`。Standard 会话可以使用这些宿主层工具，所以本套件在 Standard 下不需要自己的预设。需要限定研究人设时，家族现有的可选预设是 `dsh-industry-research` 的 `presets/industry-research.patch.yml`，可用 `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml` 启用。本 bundle 不提供统一的 research 预设：DSH 预设是自包含的插件列表，没有继承或 include 机制，合并预设就必须复制 Standard 列表。
 
 ## 配置
 

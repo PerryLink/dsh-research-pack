@@ -88,7 +88,7 @@ It is **read-only**. It never repairs, deletes, edits or creates a record. A mal
 
 | | |
 |---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.3` (verified 2026-12-17); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
+| DeepSeek Harness | `dsh-v0.3.0-rc.4` (verified 2026-12-18); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
 | Node | `^24.22.3 \|\| >=26.13.1` (tested on `24.22.3`), ESM only |
 | Peers | `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | Runtime dependencies | the twelve research plugins (pinned) |
@@ -96,7 +96,7 @@ It is **read-only**. It never repairs, deletes, edits or creates a record. A mal
 
 ### Agent presets and Chat
 
-DSH 0.3.0-rc.3 limits the built-in Chat preset to `web_search` and `web_fetch` through `tool-registry-native`, so tools registered by this bundle's host rows — including `research_doctor` and the member plugins' tools — are not offered in Chat sessions; calls to excluded names return `UNKNOWN_TOOL`. Standard sessions see those host-level tools, so the suite needs no preset of its own for Standard. For a scoped research persona, the family's existing opt-in preset is `dsh-industry-research`'s `presets/industry-research.patch.yml`; apply it with `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. This bundle does not ship a unified research preset: DSH presets are self-contained plugin lists with no inheritance or include mechanism, so a combined preset would duplicate the Standard list.
+DSH 0.3.0-rc.4 limits the built-in Chat preset to `web_search` and `web_fetch` through `tool-registry-native`, so tools registered by this bundle's host rows — including `research_doctor` and the member plugins' tools — are not offered in Chat sessions; calls to excluded names return `UNKNOWN_TOOL`. Standard sessions see those host-level tools, so the suite needs no preset of its own for Standard. For a scoped research persona, the family's existing opt-in preset is `dsh-industry-research`'s `presets/industry-research.patch.yml`; apply it with `dsh --profile <name> --patch ./node_modules/dsh-industry-research/presets/industry-research.patch.yml`. This bundle does not ship a unified research preset: DSH presets are self-contained plugin lists with no inheritance or include mechanism, so a combined preset would duplicate the Standard list.
 
 ## Configuration
 
