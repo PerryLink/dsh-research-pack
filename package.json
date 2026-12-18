@@ -67,7 +67,7 @@
     "@perrylink/dsh-research-core": "0.1.1",
     "dsh-cite-verify": "^0.2.5",
     "dsh-doc-anchor": "^0.2.9",
-    "dsh-library": "^0.3.4",
+    "dsh-library": "^0.4.7",
     "dsh-manuscript-check": "^0.1.5",
     "dsh-meta-analysis": "^0.1.5",
     "dsh-repro-audit": "^0.1.6",
