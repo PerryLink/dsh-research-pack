@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.24] - 2026-12-19
+
+- **Trusted Publishing verification release**: version/doc-only bump to verify the new Trusted Publisher configuration for `dsh-research-pack`; no runtime/API change. Successor to 0.1.23 (token bootstrap).
+
 ## [0.1.23] - 2026-12-19
 
 - **Rename to dsh-research-pack**: npm package renamed from `perrylink-dsh-research-suite` to `dsh-research-pack`; GitHub repository renamed from `PerryLink/perrylink-dsh-research-suite` to `PerryLink/dsh-research-pack` (previous URLs redirect). Earlier npm names `dsh-research-suite-plugin`, `@perrylink/dsh-research-suite` and `perrylink-dsh-research-suite` are deprecated. Added the auxiliary sync mirror `PerryLink/dsh-research-hub` and its npm meta package `dsh-research-hub`. No runtime/API change. This first-pack release is token-bootstrap; subsequent releases use Trusted Publishing.
