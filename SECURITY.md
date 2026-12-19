@@ -2,7 +2,7 @@
 
 ## Scope
 
-`dsh-research-suite-plugin` is a bundle plus one read-only tool. It declares
+`perrylink-dsh-research-suite` is a bundle plus one read-only tool. It declares
 the twelve research plugins as dependencies and mounts `research_doctor`; it
 re-implements no tool.
 
@@ -26,6 +26,6 @@ The latest published `0.1.x` release receives security fixes.
 ## Reporting a vulnerability
 
 Please use GitHub's private vulnerability reporting (Security → Advisories) on
-<https://github.com/PerryLink/dsh-research-suite>, or open a minimal issue
+<https://github.com/PerryLink/perrylink-dsh-research-suite>, or open a minimal issue
 asking for a private channel if advisories are unavailable. Do not include
 credentials, personal data or unpublished manuscripts in a public issue.

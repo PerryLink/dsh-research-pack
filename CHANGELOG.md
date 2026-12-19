@@ -2,9 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.22] - 2026-12-19
+
+- **npm/GitHub rename**: npm package renamed from `@perrylink/dsh-research-suite` to `perrylink-dsh-research-suite`; GitHub repository renamed from `PerryLink/dsh-research-suite` to `PerryLink/perrylink-dsh-research-suite` (old GitHub URLs redirect). Earlier npm names `dsh-research-suite-plugin` and `@perrylink/dsh-research-suite` are deprecated; historical releases remain. No runtime/API change. This first new-name release is token-bootstrap; subsequent releases use Trusted Publishing.
+
 ## [0.1.21] - 2026-12-19
 
-- **Trusted Publishing 验证发布（修复版本载体）**：将 `src/version.ts` 的 VERSION 常量从 `0.1.18` 同步为 `0.1.21`（与 package.json/README 一致）；0.2.21/0.1.20 验证构建因该常量未同步导致 Gate 失败、未发布 npm；其余无代码/依赖变化。
+- **Trusted Publishing 验证发布（修复版本载体）**：将 `src/version.ts` 的 VERSION 常量从 `0.1.18` 同步为 `0.1.21`（与 package.json/README 一致）；0.1.19/0.1.20 验证构建因该常量未同步导致 Gate 失败、未发布 npm；其余无代码/依赖变化。
 
 ## [0.1.20] - 2026-12-19
 

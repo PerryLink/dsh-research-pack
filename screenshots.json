@@ -1,6 +1,6 @@
 [
   {
-    "path": "docs/assets/dsh-research-suite-plugins-card-2026-12-13.png",
+    "path": "docs/assets/perrylink-dsh-research-suites-card-2026-12-13.png",
     "kind": "plugins-card",
     "real": true,
     "illustrative": false,
@@ -8,7 +8,7 @@
     "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing the suite into an isolated DSH_HOME; header shows name \"Research Suite\", version badge v0.1.16 and the package id, and the Components section reports \"13 total · 13 running\" (twelve research plugins + research_doctor).",
     "captured_at": "2026-12-13T22:56:24+08:00",
     "command": "dsh plugin --profile web add <repo>; dsh web --no-open --port <port>; playwright click Plugins -> Installed card -> detail page",
-    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"@perrylink/dsh-research-suite\"] -> detail page .yiI2Ha_pageBody",
+    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"perrylink-dsh-research-suite\"] -> detail page .yiI2Ha_pageBody",
     "dsh_version": "0.3.0-rc.1",
     "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
     "browser": "Chromium (Playwright 1.61.1), headless, --no-sandbox, 1440x900 @1x",

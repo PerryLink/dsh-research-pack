@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: बारह अनुसंधान प्लगइन एक ही bundle के रूप में माउंट, research_doctor status ok बताता है — researchEvidence और researchReport दोनों on, evidence.jsonl 1 पंक्ति और 0 malformed, नवीनतम ok.rep.json सीलबद्ध">
+  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: बारह अनुसंधान प्लगइन एक ही bundle के रूप में माउंट, research_doctor status ok बताता है — researchEvidence और researchReport दोनों on, evidence.jsonl 1 पंक्ति और 0 malformed, नवीनतम ok.rep.json सीलबद्ध">
 </picture>
 
 # dsh-research-suite
 
 **अनुसंधान परिवार के लिए एक ही कमांड — साथ में एक doctor जो बताता है कि एविडेंस स्टोर स्वस्थ है या नहीं।**
 
-*बारह एविडेंस, सत्यापन, व्यवस्थित समीक्षा और रिपोर्ट प्लगइन को एक ही bundle परत के रूप में इंस्टॉल करता है — पैकेज `@perrylink/dsh-research-suite` है — और `research_doctor` माउंट करता है: REP रूट, माउंट की गई सेवाओं, हर journal और नवीनतम सीलबद्ध रिकॉर्ड की केवल-पढ़ने वाली जाँच।*
+*बारह एविडेंस, सत्यापन, व्यवस्थित समीक्षा और रिपोर्ट प्लगइन को एक ही bundle परत के रूप में इंस्टॉल करता है — पैकेज `perrylink-dsh-research-suite` है — और `research_doctor` माउंट करता है: REP रूट, माउंट की गई सेवाओं, हर journal और नवीनतम सीलबद्ध रिकॉर्ड की केवल-पढ़ने वाली जाँच।*
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md)
 
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite संरचना: एक dsh plugin add कॉल बारह dependency पंक्तियों और doctor पंक्ति वाला bundle patch इंस्टॉल करता है, पंक्तियाँ researchEvidence, researchReport और एक टूल माउंट करती हैं, और research_doctor .research-rep स्टोर को केवल-पढ़ने के तौर पर जाँचकर status और hints लौटाता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite संरचना: एक dsh plugin add कॉल बारह dependency पंक्तियों और doctor पंक्ति वाला bundle patch इंस्टॉल करता है, पंक्तियाँ researchEvidence, researchReport और एक टूल माउंट करती हैं, और research_doctor .research-rep स्टोर को केवल-पढ़ने के तौर पर जाँचकर status और hints लौटाता है">
 </picture>
 
 *संरचना: इंस्टॉल → माउंट → जाँच; `research_doctor` ही इस पैकेज का एकमात्र नया टूल है और वह कभी मरम्मत नहीं करता। डायग्राम के अंदर केवल असली सेवा नाम, journal फ़ाइलें और कॉन्फ़िग कुंजियाँ हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -37,11 +37,11 @@
 ## इंस्टॉल
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-suite
+dsh plugin --profile <name> add perrylink-dsh-research-suite
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**npm पहचान।** नाम बदलने से पहले का पैकेज `dsh-research-suite-plugin` npm पर अब भी `0.1.8` latest है; `@perrylink/dsh-research-suite` के वर्तमान संस्करण npm पर प्रकाशित होते हैं (ऐतिहासिक `0.1.16` बिल्ड GitHub Release `v0.1.16` के रूप में उपलब्ध है)।
+**npm पहचान।** पैकेज अब `perrylink-dsh-research-suite` है। पुराने npm नाम `dsh-research-suite-plugin` (latest `0.1.8`) और `@perrylink/dsh-research-suite` (latest `0.1.18`) इस नाम के पक्ष में बंद कर दिए गए हैं। GitHub रिपॉज़िटरी का नाम `PerryLink/dsh-research-suite` से `PerryLink/perrylink-dsh-research-suite` कर दिया गया है; पुराने GitHub URL स्वतः रीडायरेक्ट होते हैं। ऐतिहासिक `v0.1.16` बिल्ड GitHub Release `v0.1.16` के रूप में उपलब्ध है।
 
 फिर agent से कहें:
 
@@ -53,13 +53,13 @@ Run research_doctor.
 
 ## `research_doctor` क्या जाँचता है
 
-![dsh-research-suite टेस्ट सूट: इस checkout में vitest का इलस्ट्रेटिव मॉकअप — पैकेज कॉन्ट्रैक्ट, माउंट, research_doctor और REP निरीक्षण के 9 टेस्ट — फिर verify:package गेट जो 12 dependency पंक्तियाँ बताता है](https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-demo.gif)
+![dsh-research-suite टेस्ट सूट: इस checkout में vitest का इलस्ट्रेटिव मॉकअप — पैकेज कॉन्ट्रैक्ट, माउंट, research_doctor और REP निरीक्षण के 9 टेस्ट — फिर verify:package गेट जो 12 dependency पंक्तियाँ बताता है](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm exec vitest run` का असली आउटपुट (3 टेस्ट फ़ाइलें, 9 टेस्ट), फिर `pnpm run verify:package`। इस bundle का अपना कोई CLI नहीं है, इसलिए doctor कॉन्ट्रैक्ट और पैकेज गेट ही वह रन हैं; पास मार्कर और समय हटा दिए गए हैं।*
 
 **DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13 को अलग `DSH_HOME` में `dsh plugin --profile web add` से इस पैकेज को इंस्टॉल करके `dsh web` से कैप्चर किया गया: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम, संस्करण और कंपोनेंट स्थिति `13 total · 13 running` दिखती है):
 
-![dsh-research-suite का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Suite, संस्करण v0.1.16 और कंपोनेंट स्थिति 13 total · 13 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+![dsh-research-suite का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Research Suite, संस्करण v0.1.16 और कंपोनेंट स्थिति 13 total · 13 running दिखती है](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
 
 *यह छवि DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर की पुरानी छवियाँ इलस्ट्रेटिव मॉकअप ही हैं।*
 
