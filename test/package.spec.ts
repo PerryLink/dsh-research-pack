@@ -38,7 +38,7 @@ describe('package contract', () => {
     for (const dependency of Object.keys(pkg.dependencies)) {
       expect(names).toContain(dependency)
     }
-    const allowed = new Set([...Object.keys(pkg.dependencies), 'dsh-research-suite-plugin', '@perrylink/dsh-research-suite', 'perrylink-dsh-research-suite'])
+    const allowed = new Set([...Object.keys(pkg.dependencies), 'dsh-research-suite-plugin', '@perrylink/dsh-research-suite', 'perrylink-dsh-research-suite', 'dsh-research-pack'])
     for (const name of names) expect(allowed.has(name)).toBe(true)
   })
 })

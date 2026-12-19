@@ -1,4 +1,4 @@
-# perrylink-dsh-research-suite — repository instructions
+# dsh-research-pack — repository instructions
 
 Read first: this file is the contract for any agent or human editing this repository.
 Stable rules only — do not add drifting counts or dated measurements here.

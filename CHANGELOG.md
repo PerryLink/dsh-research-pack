@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-19
+
+- **Rename to dsh-research-pack**: npm package renamed from `perrylink-dsh-research-suite` to `dsh-research-pack`; GitHub repository renamed from `PerryLink/perrylink-dsh-research-suite` to `PerryLink/dsh-research-pack` (previous URLs redirect). Earlier npm names `dsh-research-suite-plugin`, `@perrylink/dsh-research-suite` and `perrylink-dsh-research-suite` are deprecated. Added the auxiliary sync mirror `PerryLink/dsh-research-hub` and its npm meta package `dsh-research-hub`. No runtime/API change. This first-pack release is token-bootstrap; subsequent releases use Trusted Publishing.
+
 ## [0.1.22] - 2026-12-19
 
 - **npm/GitHub rename**: npm package renamed from `@perrylink/dsh-research-suite` to `perrylink-dsh-research-suite`; GitHub repository renamed from `PerryLink/dsh-research-suite` to `PerryLink/perrylink-dsh-research-suite` (old GitHub URLs redirect). Earlier npm names `dsh-research-suite-plugin` and `@perrylink/dsh-research-suite` are deprecated; historical releases remain. No runtime/API change. This first new-name release is token-bootstrap; subsequent releases use Trusted Publishing.

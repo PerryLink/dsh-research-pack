@@ -24,15 +24,15 @@
     "url": "http://127.0.0.1:<port>/?token=<redacted>",
     "selector_path": [
       "button.CHBlSW_panelRow (text \"Plugins\")",
-      "[data-plugin-package=\"perrylink-dsh-research-suite\"]",
+      "[data-plugin-package=\"dsh-research-pack\"]",
       "detail page: .yiI2Ha_pageBody (scrolled 62px) ; .yiI2Ha_sectionHead .yiI2Ha_sectionCount"
     ],
-    "screenshot": "docs/assets/perrylink-dsh-research-suites-card-2026-12-13.png",
+    "screenshot": "docs/assets/dsh-research-packs-card-2026-12-13.png",
     "screenshot_sha256": "9274b3e2f2f40fb2d25a12a06768ef1279ad2a12257b74bad0b7612adb5c5a29"
   },
   "assertions": {
     "installed_card_present": true,
-    "detail_page_url": "plugin perrylink-dsh-research-suite detail",
+    "detail_page_url": "plugin dsh-research-pack detail",
     "display_name": "Research Suite",
     "version_badge": "v0.1.16",
     "components": "13 total · 13 running",
@@ -44,6 +44,6 @@
     "page_errors": []
   },
   "screenshots": [
-    "docs/assets/perrylink-dsh-research-suites-card-2026-12-13.png"
+    "docs/assets/dsh-research-packs-card-2026-12-13.png"
   ]
 }

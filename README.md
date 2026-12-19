@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: twelve research plugins mounted as one bundle, with research_doctor reporting status ok — researchEvidence and researchReport on, evidence.jsonl 1 line and 0 malformed, latest ok.rep.json sealed">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: twelve research plugins mounted as one bundle, with research_doctor reporting status ok — researchEvidence and researchReport on, evidence.jsonl 1 line and 0 malformed, latest ok.rep.json sealed">
 </picture>
 
-# dsh-research-suite
+# dsh-research-pack
 
 **One command for the research family — plus a doctor that tells you whether the evidence store is healthy.**
 
-*Installs the twelve evidence, verification, systematic-review and report plugins as one bundle layer — the package is `perrylink-dsh-research-suite` — and mounts `research_doctor`: a read-only check of the REP root, the mounted services, every journal and the latest sealed record.*
+*Installs the twelve evidence, verification, systematic-review and report plugins as one bundle layer — the package is `dsh-research-pack` — and mounts `research_doctor`: a read-only check of the REP root, the mounted services, every journal and the latest sealed record.*
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -29,7 +29,7 @@ This package is the **bundle** for that set. One dependency tree, one `cordis.pa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite structure: one dsh plugin add call installs a bundle patch with twelve dependency rows and the doctor row, the rows mount researchEvidence, researchReport and one tool, and research_doctor inspects the .research-rep store read-only and returns a status with hints">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite structure: one dsh plugin add call installs a bundle patch with twelve dependency rows and the doctor row, the rows mount researchEvidence, researchReport and one tool, and research_doctor inspects the .research-rep store read-only and returns a status with hints">
 </picture>
 
 *Structure: install → mount → inspect; `research_doctor` is the only tool this package adds, and it never repairs. The token labels inside the diagram are the real service names, journal files and config keys, so the same picture serves all five languages.*
@@ -37,11 +37,12 @@ This package is the **bundle** for that set. One dependency tree, one `cordis.pa
 ## Install
 
 ```sh
-dsh plugin --profile <name> add perrylink-dsh-research-suite
+dsh plugin --profile <name> add dsh-research-pack
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**npm identity.** The package is now `perrylink-dsh-research-suite`. Earlier npm names `dsh-research-suite-plugin` (latest `0.1.8`) and `@perrylink/dsh-research-suite` (latest `0.1.18`) are deprecated in favor of this name. The GitHub repository was renamed from `PerryLink/dsh-research-suite` to `PerryLink/perrylink-dsh-research-suite`; old GitHub URLs redirect automatically. The historical `v0.1.16` build remains available as GitHub Release `v0.1.16`.
+**npm identity.** The package is now `dsh-research-pack`. Earlier npm names `dsh-research-suite-plugin` (latest `0.1.8`), `@perrylink/dsh-research-suite` (latest `0.1.18`) and `perrylink-dsh-research-suite` (latest `0.1.22`) are deprecated in favor of this name. The GitHub repository is now `PerryLink/dsh-research-pack`; earlier repository URLs redirect automatically. The historical `v0.1.16` build remains available as GitHub Release `v0.1.16`.
+**Auxiliary sync mirror.** <https://github.com/PerryLink/dsh-research-hub> mirrors this repository automatically; its npm meta package `dsh-research-hub` depends on `dsh-research-pack`.
 
 Then ask the agent:
 
@@ -53,7 +54,7 @@ A healthy profile reports `research_doctor: ok`, both services `on`, and the lat
 
 ## What `research_doctor` checks
 
-![dsh-research-suite test suite: the real vitest run in this checkout — 9 tests across the package contract, the mount, research_doctor and REP inspection — followed by the verify:package gate reporting 12 dependency rows](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-demo.gif)
+![dsh-research-suite test suite: the real vitest run in this checkout — 9 tests across the package contract, the mount, research_doctor and REP inspection — followed by the verify:package gate reporting 12 dependency rows](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-demo.gif)
 
 *Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
@@ -61,7 +62,7 @@ A healthy profile reports `research_doctor: ok`, both services `on`, and the lat
 
 **Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `13 total · 13 running`):
 
-![dsh-research-suite real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name Research Suite, version v0.1.16 and component status 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+![dsh-research-suite real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name Research Suite, version v0.1.16 and component status 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
 
 *This image is a real DSH Web UI screenshot, not a render; the older images above remain illustrative mockups.*
 

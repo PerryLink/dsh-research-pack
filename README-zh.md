@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-hero-zh-light.webp" width="100%" alt="dsh-research-suite 配图：十二个科研插件作为一个 bundle 挂载，research_doctor 报告 status ok——researchEvidence 与 researchReport 均为 on，evidence.jsonl 1 行、0 坏行，最新 ok.rep.json 已密封">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-hero-zh-light.webp" width="100%" alt="dsh-research-suite 配图：十二个科研插件作为一个 bundle 挂载，research_doctor 报告 status ok——researchEvidence 与 researchReport 均为 on，evidence.jsonl 1 行、0 坏行，最新 ok.rep.json 已密封">
 </picture>
 
-# dsh-research-suite
+# dsh-research-pack
 
 **一条命令装好科研插件族 —— 再加一个体检工具，告诉你证据库是否健康。**
 
-*把十二个证据、核验、系统综述与报告插件作为一个 bundle 层安装（本包即 `perrylink-dsh-research-suite`），并挂载 `research_doctor`：只读检查 REP 根、已挂载的服务、每个 journal，以及最新一条密封记录。*
+*把十二个证据、核验、系统综述与报告插件作为一个 bundle 层安装（本包即 `dsh-research-pack`），并挂载 `research_doctor`：只读检查 REP 根、已挂载的服务、每个 journal，以及最新一条密封记录。*
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite 结构图：一条 dsh plugin add 安装带十二个依赖行与 doctor 行的 bundle patch，这些行挂载 researchEvidence、researchReport 和一个工具，research_doctor 只读检查 .research-rep 存储并返回 status 与 hints">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite 结构图：一条 dsh plugin add 安装带十二个依赖行与 doctor 行的 bundle patch，这些行挂载 researchEvidence、researchReport 和一个工具，research_doctor 只读检查 .research-rep 存储并返回 status 与 hints">
 </picture>
 
 *结构：安装 → 挂载 → 检查；`research_doctor` 是本包唯一新增的工具，而且从不修复。图内只有真实的服务名、journal 文件名与配置键，五语共用同一张结构图。*
@@ -37,11 +37,12 @@
 ## 安装
 
 ```sh
-dsh plugin --profile <name> add perrylink-dsh-research-suite
+dsh plugin --profile <name> add dsh-research-pack
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**npm 身份。** 当前 npm 包名为 `perrylink-dsh-research-suite`。更早的 `dsh-research-suite-plugin`（latest `0.1.8`）与 `@perrylink/dsh-research-suite`（latest `0.1.18`）已弃用，请改用当前包名。GitHub 仓库已从 `PerryLink/dsh-research-suite` 更名为 `PerryLink/perrylink-dsh-research-suite`，旧 GitHub 链接会自动跳转；历史 `v0.1.16` 构建仍保留为 GitHub Release。
+**npm 身份。** 当前 npm 包名为 `dsh-research-pack`。更早的 `dsh-research-suite-plugin`（latest `0.1.8`）、`@perrylink/dsh-research-suite`（latest `0.1.18`）与 `perrylink-dsh-research-suite`（latest `0.1.22`）已弃用，请改用当前包名。GitHub 仓库现为 `PerryLink/dsh-research-pack`，更早的仓库链接会自动跳转；历史 `v0.1.16` 构建仍保留为 GitHub Release。
+**辅助同步仓。** <https://github.com/PerryLink/dsh-research-hub> 会自动同步本仓库；其 npm 元包 `dsh-research-hub` 依赖 `dsh-research-pack`。
 
 然后对 agent 说：
 
@@ -53,7 +54,7 @@ Run research_doctor.
 
 ## `research_doctor` 检查什么
 
-![dsh-research-suite 测试套件：本检出里 vitest 的真实运行——包契约、挂载、research_doctor 与 REP 检查共 9 项测试——以及报告 12 个依赖行的 verify:package 门禁](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-demo.gif)
+![dsh-research-suite 测试套件：本检出里 vitest 的真实运行——包契约、挂载、research_doctor 与 REP 检查共 9 项测试——以及报告 12 个依赖行的 verify:package 门禁](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-demo.gif)
 
 *示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
 
@@ -61,7 +62,7 @@ Run research_doctor.
 
 **真实 DSH Web UI 截图**（2026-12-13 在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包后由 `dsh web` 捕获：Plugins → Installed 插件详情页，显示名称、版本与组件状态 `13 total · 13 running`）：
 
-![dsh-research-suite 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Suite、版本 v0.1.16 与组件状态 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+![dsh-research-suite 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Research Suite、版本 v0.1.16 与组件状态 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
 
 *本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
 

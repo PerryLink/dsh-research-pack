@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: doce plugins de investigación montados como un solo bundle, con research_doctor informando status ok — researchEvidence y researchReport en on, evidence.jsonl 1 línea y 0 malformed, el último ok.rep.json sellado">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-hero-en-light.webp" width="100%" alt="dsh-research-suite: doce plugins de investigación montados como un solo bundle, con research_doctor informando status ok — researchEvidence y researchReport en on, evidence.jsonl 1 línea y 0 malformed, el último ok.rep.json sellado">
 </picture>
 
-# dsh-research-suite
+# dsh-research-pack
 
 **Un solo comando para la familia de investigación — más un doctor que te dice si el almacén de evidencias está sano.**
 
-*Instala los doce plugins de evidencias, verificación, revisión sistemática e informes como una única capa bundle — el paquete es `perrylink-dsh-research-suite` — y monta `research_doctor`: una comprobación de solo lectura de la raíz REP, los servicios montados, cada journal y el último registro sellado.*
+*Instala los doce plugins de evidencias, verificación, revisión sistemática e informes como una única capa bundle — el paquete es `dsh-research-pack` — y monta `research_doctor`: una comprobación de solo lectura de la raíz REP, los servicios montados, cada journal y el último registro sellado.*
 
 [English](README.md) · [简体中文](README-zh.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -29,7 +29,7 @@ Este paquete es el **bundle** de ese conjunto. Un solo árbol de dependencias, u
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-research-suite-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite estructura: una llamada a dsh plugin add instala un bundle patch con doce filas de dependencias y la fila del doctor, las filas montan researchEvidence, researchReport y una herramienta, y research_doctor inspecciona el almacén .research-rep en solo lectura y devuelve un status con hints">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-flow-v5-light.svg" width="100%" alt="dsh-research-suite estructura: una llamada a dsh plugin add instala un bundle patch con doce filas de dependencias y la fila del doctor, las filas montan researchEvidence, researchReport y una herramienta, y research_doctor inspecciona el almacén .research-rep en solo lectura y devuelve un status con hints">
 </picture>
 
 *Estructura: instalar → montar → inspeccionar; `research_doctor` es la única herramienta que añade este paquete y nunca repara. Las etiquetas del diagrama son los nombres reales de servicios, archivos de journal y claves de configuración, así que la misma imagen sirve para los cinco idiomas.*
@@ -37,11 +37,12 @@ Este paquete es el **bundle** de ese conjunto. Un solo árbol de dependencias, u
 ## Instalación
 
 ```sh
-dsh plugin --profile <name> add perrylink-dsh-research-suite
+dsh plugin --profile <name> add dsh-research-pack
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-**Identidad npm.** El paquete ahora es `perrylink-dsh-research-suite`. Los nombres anteriores de npm `dsh-research-suite-plugin` (latest `0.1.8`) y `@perrylink/dsh-research-suite` (latest `0.1.18`) están obsoletos en favor de este nombre. El repositorio de GitHub se renombró de `PerryLink/dsh-research-suite` a `PerryLink/perrylink-dsh-research-suite`; las URL antiguas de GitHub redirigen automáticamente. La compilación histórica `v0.1.16` sigue disponible como GitHub Release `v0.1.16`.
+**Identidad npm.** El paquete ahora es `dsh-research-pack`. Los nombres anteriores de npm `dsh-research-suite-plugin` (latest `0.1.8`), `@perrylink/dsh-research-suite` (latest `0.1.18`) y `perrylink-dsh-research-suite` (latest `0.1.22`) están obsoletos en favor de este nombre. El repositorio de GitHub ahora es `PerryLink/dsh-research-pack`; las URL anteriores redirigen automáticamente. La compilación histórica `v0.1.16` sigue disponible como GitHub Release `v0.1.16`.
+**Espejo de sincronización auxiliar.** <https://github.com/PerryLink/dsh-research-hub> refleja automáticamente este repositorio; su metapaquete npm `dsh-research-hub` depende de `dsh-research-pack`.
 
 Luego pídele al agente:
 
@@ -53,13 +54,13 @@ Un perfil sano informa `research_doctor: ok`, ambos servicios en `on` y el últi
 
 ## Qué comprueba `research_doctor`
 
-![dsh-research-suite suite de pruebas: la mockup ilustrativo (salida real renderizada) de vitest en este checkout — 9 pruebas entre el contrato del paquete, el montaje, research_doctor y la inspección del REP — seguida de la puerta verify:package que informa 12 filas de dependencias](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-demo.gif)
+![dsh-research-suite suite de pruebas: la mockup ilustrativo (salida real renderizada) de vitest en este checkout — 9 pruebas entre el contrato del paquete, el montaje, research_doctor y la inspección del REP — seguida de la puerta verify:package que informa 12 filas de dependencias](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-demo.gif)
 
 *Animado: la salida real de `pnpm exec vitest run` el 2026-11-21 (3 archivos de prueba, 9 pruebas), y después `pnpm run verify:package`. El bundle no tiene CLI propia, así que el contrato del doctor y la puerta del paquete son la ejecución; los marcadores de aprobado y los tiempos se omiten.*
 
 **Captura real de la interfaz web de DSH** (capturada el 2026-12-13 con `dsh web` tras instalar este paquete en un `DSH_HOME` aislado mediante `dsh plugin --profile web add`: la página de detalle del plugin en Plugins → Installed, con el nombre, la versión y el estado de los componentes `13 total · 13 running`):
 
-![captura real de la interfaz web de DSH para dsh-research-suite: la página de detalle del plugin en Plugins → Installed, con el nombre Research Suite, la versión v0.1.16 y el estado de los componentes 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/perrylink-dsh-research-suite/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+![captura real de la interfaz web de DSH para dsh-research-suite: la página de detalle del plugin en Plugins → Installed, con el nombre Research Suite, la versión v0.1.16 y el estado de los componentes 13 total · 13 running](https://raw.githubusercontent.com/PerryLink/dsh-research-pack/main/docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
 
 *Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
 
