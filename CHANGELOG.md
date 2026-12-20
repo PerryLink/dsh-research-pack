@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 ## [0.1.24] - 2026-12-19
 
 - **Trusted Publishing verification release**: version/doc-only bump to verify the new Trusted Publisher configuration for `dsh-research-pack`; no runtime/API change. Successor to 0.1.23 (token bootstrap).
