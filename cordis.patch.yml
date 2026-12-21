@@ -6,29 +6,29 @@
 # the profile (rather than editing this file) when a project does not need that
 # capability.
 - insert:
-    - id: dsh-research-suite
+    - id: perrylink-research-suite
       name: 'dsh-research-pack'
-    - id: dsh-research-core
+    - id: perrylink-research-core
       name: '@perrylink/dsh-research-core'
-    - id: dsh-doc-anchor
+    - id: perrylink-doc-anchor
       name: dsh-doc-anchor
-    - id: dsh-cite-verify
+    - id: perrylink-cite-verify
       name: dsh-cite-verify
-    - id: dsh-claim-check
+    - id: perrylink-claim-check
       name: '@perrylink/dsh-claim-check'
-    - id: dsh-statcheck
+    - id: perrylink-statcheck
       name: dsh-statcheck
-    - id: dsh-retraction-watch
+    - id: perrylink-retraction-watch
       name: dsh-retraction-watch
-    - id: dsh-repro-audit
+    - id: perrylink-repro-audit
       name: dsh-repro-audit
-    - id: dsh-sr-ledger
+    - id: perrylink-sr-ledger
       name: dsh-sr-ledger
-    - id: dsh-meta-analysis
+    - id: perrylink-meta-analysis
       name: dsh-meta-analysis
-    - id: dsh-manuscript-check
+    - id: perrylink-manuscript-check
       name: dsh-manuscript-check
-    - id: dsh-research-report
+    - id: perrylink-research-report
       name: dsh-research-report
-    - id: dsh-library
+    - id: perrylink-library
       name: dsh-library
