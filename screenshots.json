@@ -1,11 +1,11 @@
 [
   {
-    "path": "docs/assets/dsh-research-packs-card-2026-12-13.png",
+    "path": "docs/assets/dsh-research-suite-plugins-card-2026-12-13.png",
     "kind": "plugins-card",
     "real": true,
     "illustrative": false,
-    "alt": "dsh-research-suite real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name Research Suite, version v0.1.16 and component status 13 total · 13 running",
-    "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing the suite into an isolated DSH_HOME; header shows name \"Research Suite\", version badge v0.1.16 and the package id, and the Components section reports \"13 total · 13 running\" (twelve research plugins + research_doctor).",
+    "alt": "dsh-research-pack real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name Research Suite, version v0.1.16 and component status 13 total · 13 running",
+    "caption": "Real DSH Web UI screenshot: the Plugins -> Installed plugin detail page after installing the suite into an isolated DSH_HOME; header shows name \"Research Suite\", version badge v0.1.16 and the package id, and the Components section reports \"13 total · 13 running\" (twelve research plugins + research_doctor).",
     "captured_at": "2026-12-13T22:56:24+08:00",
     "command": "dsh plugin --profile web add <repo>; dsh web --no-open --port <port>; playwright click Plugins -> Installed card -> detail page",
     "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"dsh-research-pack\"] -> detail page .yiI2Ha_pageBody",
