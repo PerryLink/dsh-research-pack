@@ -2,7 +2,7 @@
  * Config schema and resolution for the research suite.
  *
  * The suite is mostly a bundle: its own row only adds `research_doctor`, which
- * reads the REP store. `root` must match `@perrylink/dsh-research-core`'s root.
+ * reads the REP store. `root` must match `dsh-research-core`'s root.
  * @module dsh-research-suite/config
  */
 

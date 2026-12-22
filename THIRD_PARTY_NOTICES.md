@@ -6,7 +6,7 @@ This package bundles no third-party source code. It is a bundle: its runtime
 dependencies are twelve PerryLink research plugins, all Apache-2.0 and all
 published from the same family:
 
-`@perrylink/dsh-claim-check`, `@perrylink/dsh-research-core`,
+`dsh-claim-verify`, `dsh-research-core`,
 `dsh-cite-verify`, `dsh-doc-anchor`, `dsh-library`, `dsh-manuscript-check`,
 `dsh-meta-analysis`, `dsh-repro-audit`, `dsh-research-report`,
 `dsh-retraction-watch`, `dsh-sr-ledger`, `dsh-statcheck`.

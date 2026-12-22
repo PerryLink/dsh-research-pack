@@ -138,7 +138,7 @@ export function makeDoctorTool(ctx: Context, config: ResolvedConfig) {
         }
         const hints = [...rep.hints]
         if (!services.researchEvidence) {
-          hints.push('ctx.researchEvidence is not mounted: install @perrylink/dsh-research-core or enable its row; the suite depends on it.')
+          hints.push('ctx.researchEvidence is not mounted: install dsh-research-core or enable its row; the suite depends on it.')
         }
         if (!services.researchReport) {
           hints.push('ctx.researchReport is not mounted: dsh-research-report is not active, so sealed reports cannot be produced.')

@@ -12,7 +12,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
 
-/** Journal files written by `@perrylink/dsh-research-core`. */
+/** Journal files written by `dsh-research-core`. */
 export const JOURNALS = [
   'snapshots.jsonl',
   'evidence.jsonl',

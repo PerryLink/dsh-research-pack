@@ -166,15 +166,12 @@ importers:
 
   .:
     dependencies:
-      '@perrylink/dsh-claim-check':
-        specifier: 0.1.2
-        version: 0.1.2(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))
-      '@perrylink/dsh-research-core':
-        specifier: 0.1.1
-        version: 0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
       dsh-cite-verify:
         specifier: ^0.2.5
         version: 0.2.5(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))
+      dsh-claim-verify:
+        specifier: 0.1.22
+        version: 0.1.22(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(dsh-research-core@0.1.20(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))
       dsh-doc-anchor:
         specifier: ^0.2.9
         version: 0.2.9(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))
@@ -190,6 +187,9 @@ importers:
       dsh-repro-audit:
         specifier: ^0.1.6
         version: 0.1.6(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))
+      dsh-research-core:
+        specifier: 0.1.20
+        version: 0.1.20(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
       dsh-research-report:
         specifier: ^0.4.6
         version: 0.4.6(2ba88d88f1f109c840ee2a4d92a3a823)
@@ -731,15 +731,6 @@ packages:
     resolution: {integrity: sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==}
     engines: {node: '>= 10'}
 
-  '@perrylink/dsh-claim-check@0.1.2':
-    resolution: {integrity: sha512-nh6jk+LtTyb/ZFm4BEjPcyU5ejY00sUPXgoEqL1gmnAqDDnw6SioWjnQLvaJ/wLHNvwf6xr5iXFFCbtaWd60hw==}
-    engines: {dsh: '>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0', node: ^22.19.0 || >=24.9.0}
-    peerDependencies:
-      '@deepseek-ai/cordis': ^4.0.5-alpha.1
-      '@deepseek-ai/dsh-tools': '>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0'
-      '@deepseek-ai/schemastery': ^3.18.5-alpha.1
-      '@perrylink/dsh-research-core': ^0.1.0
-
   '@perrylink/dsh-research-core@0.1.1':
     resolution: {integrity: sha512-lqZHt59tbrifnrh8atFn+Wa8DJW3ZleHvSWK5kW+kcIpyvwy1IuPaIB0iO6iRQSaUDgHFVj0LGwG6NMWGPc2/A==}
     engines: {dsh: '>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0', node: ^22.19.0 || >=24.9.0}
@@ -989,6 +980,15 @@ packages:
       '@deepseek-ai/schemastery': ^3.18.5-alpha.1
       '@perrylink/dsh-research-core': ^0.1.0
 
+  dsh-claim-verify@0.1.22:
+    resolution: {integrity: sha512-YmsBNyN9svA5dPuN1jyX7PQF7W2NrFEqguGzvveTykbmenzaTaXHz4BVu5huKW/KDuaqPteOVD/s5B6HXU/mWA==}
+    engines: {dsh: '>=0.3.0-rc.4 <0.4.0-0', node: '>=24.9.0 <25'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.5-alpha.1 || ~4.2.0-alpha.4
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0'
+      '@deepseek-ai/schemastery': ^3.18.5-alpha.1 || ~3.20.0-alpha.4
+      dsh-research-core: ^0.1.0
+
   dsh-doc-anchor@0.2.9:
     resolution: {integrity: sha512-af4h1MWQvxPJvUX8o4Vm+mieDddBBOIpUsiANu6a/z5GEwR3mex/YZbg1zFFsbTXl713KMUsmDPVPqyjOzQYSQ==}
     engines: {dsh: '>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0', node: ^22.19.0 || >=24.9.0}
@@ -1042,6 +1042,14 @@ packages:
       '@deepseek-ai/dsh-tools': '>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0'
       '@deepseek-ai/schemastery': ^3.18.5-alpha.1
       '@perrylink/dsh-research-core': ^0.1.0
+
+  dsh-research-core@0.1.20:
+    resolution: {integrity: sha512-+zniuSXYLUpd7HVT+K6K3I8zp/GV1EQz7FaABdC/nPLWAi3qk6WAjdQEpYXcHEMRTHtT5ljqnNX+4AtYq81pjA==}
+    engines: {dsh: '>=0.3.0-rc.4 <0.4.0-0', node: '>=24.9.0 <25'}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.5-alpha.1 || ~4.2.0-alpha.3
+      '@deepseek-ai/schemastery': ^3.18.5-alpha.1 || ~3.20.0-alpha.3
 
   dsh-research-report@0.4.6:
     resolution: {integrity: sha512-hI9n9Xk6okhuWecFUo+3dyz9xlLDTlwUg1NukLNfsDOQG4bC7xdZSzqmLkiNPqn4PmM4bOMOrLR3ZQpys1V/8g==}
@@ -1750,13 +1758,6 @@ snapshots:
       '@napi-rs/canvas-win32-x64-msvc': 1.2.1
     optional: true
 
-  '@perrylink/dsh-claim-check@0.1.2(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1))':
-    dependencies:
-      '@deepseek-ai/cordis': 4.2.1
-      '@deepseek-ai/dsh-tools': 0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149)
-      '@deepseek-ai/schemastery': 3.20.1
-      '@perrylink/dsh-research-core': 0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
-
   '@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
@@ -1934,6 +1935,13 @@ snapshots:
       '@deepseek-ai/schemastery': 3.20.1
       '@perrylink/dsh-research-core': 0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
 
+  dsh-claim-verify@0.1.22(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(dsh-research-core@0.1.20(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)):
+    dependencies:
+      '@deepseek-ai/cordis': 4.2.1
+      '@deepseek-ai/dsh-tools': 0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149)
+      '@deepseek-ai/schemastery': 3.20.1
+      dsh-research-core: 0.1.20(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
+
   dsh-doc-anchor@0.2.9(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/dsh-tools@0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149))(@deepseek-ai/schemastery@3.20.1)(@perrylink/dsh-research-core@0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)):
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
@@ -1980,6 +1988,11 @@ snapshots:
       '@deepseek-ai/dsh-tools': 0.3.0-rc.4(37ee575d85cee84c6555e11736e2b149)
       '@deepseek-ai/schemastery': 3.20.1
       '@perrylink/dsh-research-core': 0.1.1(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1)
+
+  dsh-research-core@0.1.20(@deepseek-ai/cordis@4.2.1)(@deepseek-ai/schemastery@3.20.1):
+    dependencies:
+      '@deepseek-ai/cordis': 4.2.1
+      '@deepseek-ai/schemastery': 3.20.1
 
   dsh-research-report@0.4.6(2ba88d88f1f109c840ee2a4d92a3a823):
     dependencies:

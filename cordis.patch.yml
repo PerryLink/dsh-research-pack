@@ -9,13 +9,13 @@
     - id: perrylink-research-suite
       name: 'dsh-research-pack'
     - id: perrylink-research-core
-      name: '@perrylink/dsh-research-core'
+      name: 'dsh-research-core'
     - id: perrylink-doc-anchor
       name: dsh-doc-anchor
     - id: perrylink-cite-verify
       name: dsh-cite-verify
     - id: perrylink-claim-check
-      name: '@perrylink/dsh-claim-check'
+      name: 'dsh-claim-verify'
     - id: perrylink-statcheck
       name: dsh-statcheck
     - id: perrylink-retraction-watch
