@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
+Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -54,11 +54,11 @@ Opciones clave: `enabled` (`true` — establecer `false` desactiva únicamente `
 
 - **Doctor estrictamente de solo lectura**: `research_doctor` nunca crea, repara, reescribe ni elimina archivos o diarios REP; los diarios malformados se informan como `error`, mientras que una raíz de almacén ausente se informa como `warn`.
 - **Cero telemetría y cero red**: El doctor del paquete lee únicamente archivos locales y `ctx.get`.
-- **Restricción del preajuste Chat**: DSH `0.3.0-rc.4` limita el preajuste Chat integrado a `web_search` y `web_fetch`, por lo que las herramientas de nivel de host del paquete se ofrecen en sesiones Standard en lugar de sesiones Chat.
+- **Restricción del preajuste Chat**: DSH `0.4.0-alpha.1` limita el preajuste Chat integrado a `web_search` y `web_fetch`, por lo que las herramientas de nivel de host del paquete se ofrecen en sesiones Standard en lugar de sesiones Chat.
 
 ## Compatibilidad
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0` (verificado en `dsh-v0.3.0-rc.4`).
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0` (verificado en `dsh-v0.4.0-alpha.1`).
 - **Node.js**: `>=24.9.0 <25` (solo ESM).
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 

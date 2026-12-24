@@ -5,7 +5,7 @@ English | [简体中文](README-zh.md)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
+Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -54,11 +54,11 @@ Key options: `enabled` (`true` — setting `false` disables only `research_docto
 
 - **Strictly read-only doctor**: `research_doctor` never creates, repairs, rewrites, or deletes REP files or journals; malformed journals are reported as `error`, while an absent store root is reported as `warn`.
 - **Zero telemetry and zero network**: The bundle doctor reads only local files and `ctx.get`.
-- **Chat preset restriction**: DSH `0.3.0-rc.4` limits the built-in Chat preset to `web_search` and `web_fetch`, so host-level bundle tools are offered in Standard sessions rather than Chat sessions.
+- **Chat preset restriction**: DSH `0.4.0-alpha.1` limits the built-in Chat preset to `web_search` and `web_fetch`, so host-level bundle tools are offered in Standard sessions rather than Chat sessions.
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0` (verified on `dsh-v0.3.0-rc.4`).
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0` (verified on `dsh-v0.4.0-alpha.1`).
 - **Node.js**: `>=24.9.0 <25` (ESM only).
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 

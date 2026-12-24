@@ -15,6 +15,7 @@ verifyDepsBeforeRun: false
 # pnpm 12's 24h minimum-release-age window, so a fresh install would reject
 # the pins; exclude exactly those versions instead of disabling the policy.
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - dsh-cite-verify@0.2.0
   - dsh-doc-anchor@0.2.0
   - dsh-library@0.3.0

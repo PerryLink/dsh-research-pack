@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-已验证于 DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 12 个打包科研插件 + `research_doctor`
+已验证于 DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 个打包科研插件 + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -54,11 +54,11 @@ dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|st
 
 - **严格只读巡检**：`research_doctor` 绝不创建、修复、改写或删除任何 REP 文件或日志；损坏日志报 `error`，空目录或未初始化目录报 `warn`。
 - **零遥测零网络**：套件诊断工具仅读取本地文件与 `ctx.get`。
-- **Chat 预设限制**：DSH `0.3.0-rc.4` 内置 Chat 预设仅暴露 `web_search` 与 `web_fetch`，因此本套件及成员插件工具需在 Standard 会话中使用。
+- **Chat 预设限制**：DSH `0.4.0-alpha.1` 内置 Chat 预设仅暴露 `web_search` 与 `web_fetch`，因此本套件及成员插件工具需在 Standard 会话中使用。
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`（已验证于 `dsh-v0.3.0-rc.4`）。
+- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`（已验证于 `dsh-v0.4.0-alpha.1`）。
 - **Node.js**：`>=24.9.0 <25`（仅 ESM）。
 - **对等依赖**：`@deepseek-ai/cordis`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery`。
 

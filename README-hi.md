@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
+Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -54,11 +54,11 @@ dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|st
 
 - **सख्ती से केवल-पठन डॉक्टर**: `research_doctor` कभी REP फ़ाइलें या जर्नल बनाता, सुधारता, फिर से लिखता या हटाता नहीं है; विकृत जर्नल `error` के रूप में और अनुपस्थित स्टोर रूट `warn` के रूप में रिपोर्ट किए जाते हैं।
 - **शून्य टेलीमेट्री और शून्य नेटवर्क**: बंडल डॉक्टर केवल स्थानीय फ़ाइलें और `ctx.get` पढ़ता है।
-- **Chat प्रीसेट सीमा**: DSH `0.3.0-rc.4` अंतर्निहित Chat प्रीसेट को `web_search` और `web_fetch` तक सीमित रखता है, इसलिए होस्ट-स्तरीय बंडल टूल Chat सत्रों के बजाय Standard सत्रों में उपलब्ध होते हैं।
+- **Chat प्रीसेट सीमा**: DSH `0.4.0-alpha.1` अंतर्निहित Chat प्रीसेट को `web_search` और `web_fetch` तक सीमित रखता है, इसलिए होस्ट-स्तरीय बंडल टूल Chat सत्रों के बजाय Standard सत्रों में उपलब्ध होते हैं।
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0` (`dsh-v0.3.0-rc.4` पर सत्यापित)।
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0` (`dsh-v0.4.0-alpha.1` पर सत्यापित)।
 - **Node.js**: `>=24.9.0 <25` (केवल ESM)।
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`।
 
