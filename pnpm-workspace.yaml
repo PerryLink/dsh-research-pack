@@ -11,16 +11,22 @@ allowBuilds:
 
 verifyDepsBeforeRun: false
 
-# The suite pins the five 2026-11-10 research releases. They are newer than
-# pnpm 12's 24h minimum-release-age window, so a fresh install would reject
-# the pins; exclude exactly those versions instead of disabling the policy.
+# The suite pins the current DSH 0.4.0-alpha.1 T-line research releases.
+# They are newer than pnpm 12's 24h minimum-release-age window, so a fresh
+# install would reject the pins; exclude exactly those versions instead of
+# disabling the policy. Historical pin exclusions are kept below.
 minimumReleaseAgeExclude:
   - '@deepseek-ai/*'
-  - dsh-cite-verify@0.2.0
-  - dsh-doc-anchor@0.2.0
-  - dsh-library@0.3.0
-  - dsh-research-report@0.4.0
-  - dsh-sr-ledger@0.2.0
+  - dsh-cite-verify@0.2.19
+  - dsh-doc-anchor@0.2.30
+  - dsh-library@0.4.13
+  - dsh-manuscript-check@0.1.19
+  - dsh-meta-analysis@0.1.21
+  - dsh-repro-audit@0.1.21
+  - dsh-research-report@0.5.8
+  - dsh-retraction-watch@0.1.18
+  - dsh-sr-ledger@0.2.18
+  - dsh-statcheck@0.1.18
   - '@deepseek-ai/dsh-agent@0.2.2-rc.3 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-brand@0.2.2-rc.3 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-error@0.2.2-rc.3 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4'
@@ -39,5 +45,5 @@ minimumReleaseAgeExclude:
   - '@deepseek-ai/cosmokit@0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4 || 1.10.1'
   - '@deepseek-ai/dsh-session-data@0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4'
   - '@deepseek-ai/schemastery@0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.3 || 0.3.0-rc.4 || 3.20.1'
-  - dsh-claim-verify@0.1.22
-  - dsh-research-core@0.1.20
+  - dsh-claim-verify@0.1.25
+  - dsh-research-core@0.1.22

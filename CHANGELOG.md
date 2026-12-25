@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.30] - 2026-12-25
+
+- Refresh the 12 bundled research plugins to their DSH 0.4.0-alpha.1 T-line releases: dsh-claim-verify 0.1.25, dsh-research-core 0.1.22, dsh-cite-verify 0.2.19, dsh-doc-anchor 0.2.30, dsh-library 0.4.13, dsh-manuscript-check 0.1.19, dsh-meta-analysis 0.1.21, dsh-repro-audit 0.1.21, dsh-research-report 0.5.8, dsh-retraction-watch 0.1.18, dsh-sr-ledger 0.2.18, dsh-statcheck 0.1.18; refresh the lockfile and minimumReleaseAgeExclude entries.
+
 ## [0.1.29] - 2026-12-24
 
 - Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
