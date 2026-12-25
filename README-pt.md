@@ -58,7 +58,7 @@ Opções principais: `enabled` (`true` — definir `false` desativa apenas `rese
 
 ## Compatibilidade
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0` (verificado em `dsh-v0.3.0-rc.4`).
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0` (verificado em `dsh-v0.3.0-rc.4`).
 - **Node.js**: `>=24.9.0 <25` (somente ESM).
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 

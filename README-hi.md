@@ -58,7 +58,7 @@ dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|st
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0` (`dsh-v0.3.0-rc.4` पर सत्यापित)।
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0` (`dsh-v0.3.0-rc.4` पर सत्यापित)।
 - **Node.js**: `>=24.9.0 <25` (केवल ESM)।
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`।
 
