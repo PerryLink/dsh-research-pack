@@ -24,10 +24,13 @@
 
 ```sh
 dsh plugin --profile <name> add dsh-research-pack
+# macOS / Linux
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String -Pattern 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-随后在对话中让助手运行 `research_doctor`。健康的配置档案会报告 `research_doctor: ok`、`researchEvidence` 与 `researchReport` 均已挂载，且最新记录处于 `(sealed)` 状态。
+随后在对话中直接试一句：`运行 research_doctor 检查科研服务挂载和 .research-rep 状态`。健康的配置档案会报告 `research_doctor: ok`、`researchEvidence` 与 `researchReport` 均已挂载，且最新记录处于 `(sealed)` 状态。
 
 ## 核心能力
 

@@ -24,10 +24,13 @@ Install the complete bundle in one command:
 
 ```sh
 dsh plugin --profile <name> add dsh-research-pack
+# macOS / Linux
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String -Pattern 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-Then ask the agent to run `research_doctor`. A healthy profile reports `research_doctor: ok`, both `researchEvidence` and `researchReport` services active, and the latest record as `(sealed)`.
+Then try in chat: `Run research_doctor to check mounted research services and .research-rep status`. A healthy profile reports `research_doctor: ok`, both `researchEvidence` and `researchReport` services active, and the latest record as `(sealed)`.
 
 ## Core Capabilities
 

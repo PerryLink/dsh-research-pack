@@ -25,6 +25,8 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 b
 ```sh
 dsh plugin --profile <name> add dsh-research-pack
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
 फिर एजेंट से `research_doctor` चलाने के लिए कहें। एक स्वस्थ प्रोफ़ाइल `research_doctor: ok`, `researchEvidence` और `researchReport` दोनों सेवाओं को सक्रिय, और नवीनतम रिकॉर्ड को `(sealed)` के रूप में रिपोर्ट करता है।

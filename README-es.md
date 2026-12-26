@@ -25,6 +25,8 @@ Instala el paquete completo en un solo comando:
 ```sh
 dsh plugin --profile <name> add dsh-research-pack
 dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
 Luego pide al agente que ejecute `research_doctor`. Un perfil saludable informa `research_doctor: ok`, ambos servicios `researchEvidence` y `researchReport` activos y el último registro como `(sealed)`.
