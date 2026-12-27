@@ -1,11 +1,13 @@
 # dsh-research-pack
 
+[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+
 English | [简体中文](README-zh.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -13,6 +15,11 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 12 b
 <!-- /automd:npm-downloads -->
 
 ![dsh-research-pack real DSH Web UI screenshot showing Research Suite installed with 13 total and 13 running components](docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
+
+
+### 装完后第一句试试
+
+> 使用 dsh-research-pack 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Overview
 
@@ -57,11 +64,11 @@ Key options: `enabled` (`true` — setting `false` disables only `research_docto
 
 - **Strictly read-only doctor**: `research_doctor` never creates, repairs, rewrites, or deletes REP files or journals; malformed journals are reported as `error`, while an absent store root is reported as `warn`.
 - **Zero telemetry and zero network**: The bundle doctor reads only local files and `ctx.get`.
-- **Chat preset restriction**: DSH `0.4.0-alpha.1` limits the built-in Chat preset to `web_search` and `web_fetch`, so host-level bundle tools are offered in Standard sessions rather than Chat sessions.
+- **Chat preset restriction**: DSH `0.4.0-rc.1` limits the built-in Chat preset to `web_search` and `web_fetch`, so host-level bundle tools are offered in Standard sessions rather than Chat sessions.
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0` (verified on `dsh-v0.4.0-alpha.1`).
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (verified on `dsh-v0.4.0-rc.1`).
 - **Node.js**: `>=24.9.0 <25` (ESM only).
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 
@@ -90,3 +97,7 @@ Licensed under [Apache-2.0](LICENSE). Security policy in [SECURITY.md](SECURITY.
 <!-- automd:footer -->
 © PerryLink contributors · Apache-2.0
 <!-- /automd:footer -->
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。

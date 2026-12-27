@@ -108,6 +108,7 @@ export function makeDoctorTool(ctx: Context, config: ResolvedConfig) {
       '',
       'Reports the REP root, whether ctx.researchEvidence and ctx.researchReport are mounted, per-journal line/malformed counts, the number of sealed records and the latest one. Read-only: it never repairs, deletes or writes. A malformed journal is reported as an error because every count derived from it would be unreliable.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       root: { type: 'string', description: 'Override the REP root (defaults to the suite config root).' },
     },
@@ -127,7 +128,13 @@ export function makeDoctorTool(ctx: Context, config: ResolvedConfig) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(input: unknown) {
+    async execute(input: unknown, exec?: { signal?: AbortSignal }) {
+      const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+      const signals = [fiberSignal, exec?.signal].filter((s): s is AbortSignal => s !== undefined)
+      const signal = signals.length > 1 && typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+      if (signal?.aborted) {
+        return { ok: false as const, error: { code: 'ABORTED', message: 'research_doctor aborted' } }
+      }
       const args = (input ?? {}) as { root?: string }
       try {
         const root = args.root === undefined ? config.root : path.resolve(args.root)
