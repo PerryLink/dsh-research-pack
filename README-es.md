@@ -1,11 +1,11 @@
 # dsh-research-pack
 
-[English](README.md) | [简体中文](README-zh.md) | Español
+[English](README-en.md) | [简体中文](README-zh.md) | Español
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.1` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -61,7 +61,7 @@ Opciones clave: `enabled` (`true` — establecer `false` desactiva únicamente `
 ## Compatibilidad
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (verificado en `dsh-v0.4.0-rc.1`).
-- **Node.js**: `>=24.9.0 <25` (solo ESM).
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (solo ESM).
 - **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
 
 ## Extensiones y uso avanzado

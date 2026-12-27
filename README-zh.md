@@ -1,11 +1,11 @@
 # dsh-research-pack
 
-[English](README.md) | 简体中文
+[English](README-en.md) | 简体中文
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-已验证于 DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · 12 个打包科研插件 + `research_doctor`
+已验证于 DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.1` · 12 个打包科研插件 + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -62,7 +62,7 @@ dsh --profile <name> --dump-config | Select-String -Pattern 'research|cite-verif
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已验证于 `dsh-v0.4.0-rc.1`）。
-- **Node.js**：`>=24.9.0 <25`（仅 ESM）。
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`（仅 ESM）。
 - **对等依赖**：`@deepseek-ai/cordis`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery`。
 
 ## 扩展与进阶
