@@ -14,6 +14,7 @@ import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
 import { inspectRep } from './doctor.ts'
 import { makeDoctorTool } from './tools/doctor.ts'
 import { VERSION } from './version.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'research-suite'
@@ -33,8 +34,7 @@ export type { DoctorFailure, DoctorValue } from './tools/doctor.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('research-suite')
   if (!resolved.enabled) {
