@@ -129,10 +129,8 @@ export function makeDoctorTool(ctx: Context, config: ResolvedConfig) {
       },
     },
     async execute(input: unknown, exec?: { signal?: AbortSignal }) {
-      const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
-      const signals = [fiberSignal, exec?.signal].filter((s): s is AbortSignal => s !== undefined)
-      const signal = signals.length > 1 && typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
-      if (signal?.aborted) {
+      const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (fiber?.isDisposed || fiber?.signal?.aborted || exec?.signal?.aborted) {
         return { ok: false as const, error: { code: 'ABORTED', message: 'research_doctor aborted' } }
       }
       const args = (input ?? {}) as { root?: string }
