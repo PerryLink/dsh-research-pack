@@ -2,6 +2,6 @@
   "meta": {
     "title": "科研套件",
     "description": "面向 DeepSeek Harness 的一站式科研插件套件：一条命令安装并挂载 12 个核心科研插件，并附带 research_doctor 只读健康检查工具。",
-    "detail": "通过单一依赖树与 cordis.patch.yml 打包证据、核验、系统综述与报告 12 个科研插件，并提供只读 research_doctor 工具巡检 .research-rep 根目录、已挂载服务、六类日志与最新封印记录。"
+    "detail": "docs/MARKET-zh.md"
   }
 }

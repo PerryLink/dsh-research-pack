@@ -2,6 +2,6 @@
   "meta": {
     "title": "Research Suite",
     "description": "One-command research plugin bundle for DeepSeek Harness: installs and mounts twelve core research plugins together with the read-only research_doctor health check.",
-    "detail": "Bundles twelve evidence, verification, systematic-review, and reporting plugins under one dependency tree and cordis.patch.yml, adding research_doctor to inspect the .research-rep store, mounted services, journals, and latest sealed record."
+    "detail": "docs/MARKET-en.md"
   }
 }

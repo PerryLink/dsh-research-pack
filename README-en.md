@@ -1,66 +1,84 @@
 # dsh-research-pack
 
-[![npm version](https://img.shields.io/npm/v/dsh-research-pack?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-research-pack)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-research-pack?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-research-pack?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**One-command research suite for DeepSeek Harness: installs and mounts twelve core research plugins as one coordinated bundle layer, plus the read-only `research_doctor` health check for the `.research-rep` store.**
 
-**One-command research suite for DeepSeek Harness: installs the core evidence, verification, systematic-review and report plugins as one bundle layer, and adds a research_doctor health check for the REP store.**
+![dsh-research-pack real DSH Web UI screenshot showing Research Suite installed with 13 total and 13 running components](docs/assets/dsh-research-suite-plugins-card-2026-12-13.png)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+### Try This First
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> Run `research_doctor` to check mounted research services, `.research-rep` journals, and the latest sealed record.
+
+## Overview
+
+`dsh-research-pack` is the one-command bundle for the PerryLink DeepSeek Harness research plugin family. It installs and mounts twelve evidence, verification, systematic-review, and reporting plugins under a single dependency tree and `cordis.patch.yml`, and adds `research_doctor` — a read-only health check for the `.research-rep` store, mounted services, journals, and latest sealed record.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install the complete bundle in one command:
 
-```bash
+```sh
 dsh plugin --profile <name> add dsh-research-pack
-```
-
-2. Verify the plugin is mounted:
-
-```bash
 # macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-research-suite'
+dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 # Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-research-suite' -Context 0,4
+dsh --profile <name> --dump-config | Select-String -Pattern 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
-3. Uninstall anytime:
+Then try in chat: `Run research_doctor to check mounted research services and .research-rep status`. A healthy profile reports `research_doctor: ok`, both `researchEvidence` and `researchReport` services active, and the latest record as `(sealed)`.
 
-```bash
-dsh plugin --profile <name> remove dsh-research-pack
-```
+## Core Capabilities
 
-### Try this first after install
+- **One-command 12-plugin bundle**: Mounts `dsh-research-core`, `dsh-claim-verify`, `dsh-cite-verify`, `dsh-doc-anchor`, `dsh-library`, `dsh-manuscript-check`, `dsh-meta-analysis`, `dsh-repro-audit`, `dsh-research-report`, `dsh-retraction-watch`, `dsh-sr-ledger`, and `dsh-statcheck` as one coordinated layer without duplicating their implementations.
+- **Read-only store diagnostics (`research_doctor`)**: Verifies `ctx.researchEvidence` and `ctx.researchReport` mounts, inspects all six REP JSONL journals (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`) for existence, bytes, line counts, and malformed rows, and summarizes sealed `records/*.rep.json` files.
+- **Actionable remediation hints**: Returns structured `hints[]` pinpointing missing store roots, unsealed records, malformed journals, or unmounted services.
 
-> Use dsh-research-pack to run a quick dry-run check on my current workspace and summarize the results.
+## How It Works
 
-### Install from DSH Desktop Marketplace
+![dsh-research-pack workflow diagram](docs/assets/dsh-research-suite-flow-v5-light.svg)
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+A single `dsh plugin add` installs the bundle patch containing twelve member plugin rows plus the `research_doctor` row. At runtime, member plugins mount `researchEvidence`, `researchReport`, and their domain tools, while `research_doctor` performs read-only inspection of `.research-rep` and reports health status and hints.
 
-## Capabilities
+## Commands, Tools & UI
 
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
+- `research_doctor` — Inspects mounted services, the six REP JSONL journals, and sealed records in `.research-rep` (accepts an optional per-call `root` override).
+- Member plugin tools remain registered by their respective packages; see [docs/configuration.md](docs/configuration.md) for the complete 12-plugin roster.
 
-## Permissions & Security Boundary
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+Key options: `enabled` (`true` — setting `false` disables only `research_doctor`), `root` (`".research-rep"`), and `maxScanBytes` (`16777216`). Full configuration and check-field details are in [docs/configuration.md](docs/configuration.md).
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **Strictly read-only doctor**: `research_doctor` never creates, repairs, rewrites, or deletes REP files or journals; malformed journals are reported as `error`, while an absent store root is reported as `warn`.
+- **Zero telemetry and zero network**: The bundle doctor reads only local files and `ctx.get`.
+- **Chat preset restriction**: DSH `0.4.0-rc.1` / `0.4.1-alpha.1` limits the built-in Chat preset to `web_search` and `web_fetch`, so host-level bundle tools are offered in Standard / PTC sessions rather than Chat sessions.
+
+## Compatibility
+
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` (verified on `dsh-v0.4.1-alpha.1` PTC default mode and `dsh-v0.4.0-rc.1`).
+- **Node.js**: `^24.22.3 || >=26.13.1` (ESM only).
+- **Peers**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery`.
+
+## Extensions & Advanced Usage
+
+- **Package identity**: `dsh-research-pack` succeeds earlier deprecated npm names (`dsh-research-suite-plugin`, `@perrylink/dsh-research-suite`, `perrylink-dsh-research-suite`).
+- **Scoped research preset**: For an opt-in industry-research persona, apply `dsh-industry-research`'s `presets/industry-research.patch.yml` via `--patch`.
+
+## FAQ
+
+- **Does `research_doctor` automatically fix malformed JSONL journals?** No. It is strictly read-only and reports malformed lines with remediation hints so you can audit and repair safely.
+- **Why does `research_doctor` report `warn` on a brand-new profile?** A fresh profile has no `.research-rep` directory yet; once any member plugin writes its first evidence record, the warning clears.
+
+## Ecosystem & Interoperability
+
+Part of the PerryLink DeepSeek Harness plugin family. Browse the full catalog in [docs/family.md](docs/family.md).
 
 ## Development & License
 
-```bash
-pnpm install
-pnpm test
+```sh
+pnpm run check
 ```
 
-Released under the Apache-2.0 License.
+Licensed under [Apache-2.0](LICENSE). Security policy in [SECURITY.md](SECURITY.md). Community plugin, not affiliated with DeepSeek.
